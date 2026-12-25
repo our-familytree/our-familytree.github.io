@@ -3,7 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Family Tree</title>
+<title>Our Family Tree</title>
+<meta property="og:title" content="Our Family Tree">
+<meta property="og:description" content="Private interactive family tree archive">
+<meta property="og:type" content="website">
 <meta property="og:title" content="Family Tree">
 <meta property="og:description" content="Private Family Archive">
 <meta property="og:type" content="website">
@@ -39,7 +42,7 @@
 
   /* LOGIN GATE */
   #gate {
-    position: fixed; inset: 0; z-index: 9999;
+    position: fixed; inset: 0; z-index: 65;
     display: flex; align-items: center; justify-content: center; padding: 20px;
     background: radial-gradient(circle at 20% 20%, #fffdf8 0%, #f1ece2 100%);
   }
@@ -317,8 +320,9 @@
     border-radius: 14px; padding: 6px; box-shadow: var(--shadow);
   }
   .zoom-controls button {
-    width: 38px; height: 34px; border: 1px solid transparent; background: transparent;
+    width: 44px; height: 34px; padding: 0; border: 1px solid transparent; background: transparent;
     border-radius: 9px; font-size: 15px; font-weight: 700; color: var(--ink); cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; text-align: center;
   }
   .zoom-controls button:hover { background: #f3efe8; }
   .zoom-controls .fit-btn { font-size: 11px; font-weight: 800; }
@@ -570,6 +574,90 @@
     #mapsMenu { max-height: calc(100dvh - 54px); }
     #branchPopover { max-height: calc(100dvh - 58px); }
   }
+
+  .yahr-list { display: flex; flex-direction: column; gap: 6px; }
+  .yahr-item {
+    display: flex; align-items: center; gap: 10px; padding: 9px 11px;
+    background: #fff; border: 1px solid var(--line); border-radius: 11px;
+    transition: background 0.12s ease, border-color 0.12s ease;
+  }
+  .yahr-item:hover { background: #faf8f4; border-color: #d6d0c4; }
+  .yahr-main { flex: 1; min-width: 0; cursor: pointer; }
+  .yahr-name { font-size: 13.5px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .yahr-sub { font-size: 11.5px; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .yahr-date-col { text-align: right; flex-shrink: 0; cursor: pointer; }
+  .yahr-heb-pill {
+    display: inline-block; font-size: 11.5px; font-weight: 800; color: #1c1917;
+    background: #f3efe8; padding: 3px 8px; border-radius: 8px;
+  }
+  .yahr-next-txt { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+  .yahr-gcal-btn { display: inline-flex; align-items: center; gap: 3px; margin-top: 4px; padding: 3px 7px; border-radius: 6px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8; font-size: 10.5px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .yahr-gcal-btn:hover { background: #dbeafe; }
+  .yahr-added-btn { display: inline-flex; align-items: center; gap: 3px; margin-top: 4px; padding: 3px 7px; border-radius: 6px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #047857; font-size: 10.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .yahr-added-btn:hover { background: #d1fae5; }
+  .member-card { cursor: pointer; transition: border-color .15s, background .15s; }
+  .member-card:hover { border-color: #93c5fd; background: #f8fbff; }
+  .mprof-stat-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .mprof-pill { padding: 4px 8px; border-radius: 8px; background: #f1f5f9; border: 1px solid #e2e8f0; font-size: 11px; font-weight: 700; color: #334155; }
+  .disp-wrap { position: relative; }
+  .disp-use-btn { display: none; position: absolute; right: 8px; top: 50%; transform: translateY(-50%); padding: 3px 8px; border-radius: 6px; border: 1px solid #cbd5e1; background: #f8fafc; color: #475569; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .disp-use-btn:hover { background: #e2e8f0; color: #0f172a; }
+  .yahr-step-hint { display: none; margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-size: 11.5px; line-height: 1.45; }
+
+  /* SUBTLE BOTTOM-LEFT ADMIN CORNER BUTTON */
+  .admin-corner-btn {
+    position: fixed;
+    left: max(12px, env(safe-area-inset-left));
+    bottom: max(14px, env(safe-area-inset-bottom));
+    z-index: 35;
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 6px 10px; border-radius: 999px;
+    border: 1px solid var(--line); background: rgba(255,255,255,0.84);
+    color: var(--muted); font-size: 11px; font-weight: 700;
+    cursor: pointer; opacity: 0.55; transition: opacity 0.15s ease, background 0.15s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .admin-corner-btn:hover { opacity: 1; background: #fff; color: var(--ink); }
+  .admin-corner-btn.is-admin { opacity: 0.96; background: #111827; color: #fff; border-color: #111827; }
+  .admin-corner-btn svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .admin-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 17px; height: 17px; padding: 0 5px; border-radius: 999px;
+    background: #dc2626; color: #fff; font-size: 10px; font-weight: 800;
+  }
+  .health-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+  .health-stat {
+    background: #fff; border: 1px solid var(--line); border-radius: 10px;
+    padding: 9px 8px; text-align: center;
+  }
+  .health-val { font-size: 18px; font-weight: 800; color: var(--ink); line-height: 1.1; }
+  .health-lbl { font-size: 10.5px; font-weight: 700; color: var(--muted); margin-top: 3px; text-transform: uppercase; letter-spacing: 0.03em; }
+  .adm-tabs { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+  .adm-tab {
+    border: 1px solid var(--line); background: #fff; color: var(--muted);
+    border-radius: 999px; padding: 5px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+  }
+  .adm-tab.active { background: #111827; color: #fff; border-color: #111827; }
+  .adm-item {
+    background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; margin-bottom: 9px;
+  }
+  .adm-item-head { display: flex; align-items: flex-start; gap: 9px; }
+  .adm-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .btn-approve { padding: 6px 11px; border-radius: 8px; border: none; background: #059669; color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .btn-approve:hover { background: #047857; }
+  .btn-reject { padding: 6px 11px; border-radius: 8px; border: 1px solid #fecaca; background: #fef2f2; color: #b91c1c; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .btn-reject:hover { background: #fee2e2; }
+  .btn-gemini {
+    width: 100%; padding: 11px 14px; border-radius: 11px; border: none;
+    background: linear-gradient(135deg, #1d4ed8, #7c3aed); color: #fff;
+    font-size: 13px; font-weight: 800; cursor: pointer;
+    box-shadow: 0 3px 10px rgba(29,78,216,0.22);
+  }
+  .btn-gemini:hover { filter: brightness(1.06); }
+  .btn-gemini.disabled { opacity: 0.45; pointer-events: none; }
+  @media (orientation: landscape) and (max-height: 540px) {
+    .admin-corner-btn { bottom: max(8px, env(safe-area-inset-bottom)); left: max(8px, env(safe-area-inset-left)); padding: 5px 8px; }
+  }
 </style>
 </head>
 <body>
@@ -577,21 +665,22 @@
 <div id="gate">
   <div class="gate-card">
     <div class="gate-badge">Private Family Archive</div>
-    <h1>Family Tree</h1>
-    <p>Enter your username and the family passcode. Saved on this device — no email or account needed.</p>
+    <h1 style="margin-bottom:14px">Family Tree</h1>
     <div class="field">
-      <label for="gName">Login Username <span style="font-weight:500;color:var(--muted)">(lowercase letters &amp; numbers only)</span></label>
-      <input id="gName" type="text" placeholder="e.g. aryewind" maxlength="32" autocomplete="username" autocapitalize="none" spellcheck="false">
-      <div class="gate-hint">No spaces or symbols — keeps your profile &amp; score synced across devices.</div>
+      <label for="gName">Username <span style="font-weight:500;color:var(--muted)">(a–z, 0–9)</span></label>
+      <input id="gName" type="text" placeholder="" maxlength="32" autocomplete="username" autocapitalize="none" spellcheck="false">
     </div>
     <div class="field">
-      <label for="gDisp">Display Name <span style="font-weight:500;color:var(--muted)">(shown on notes &amp; scores)</span></label>
-      <input id="gDisp" type="text" placeholder="e.g. Arye Wind" maxlength="60" autocomplete="name">
+      <label for="gDisp">Display Name</label>
+      <div class="disp-wrap">
+        <input id="gDisp" type="text" placeholder="" maxlength="60" autocomplete="name">
+        <button type="button" id="gDispUse" class="disp-use-btn" title="Copy username into Display Name">Use ↵</button>
+      </div>
     </div>
     <div class="field">
       <label for="gPass">Family Passcode</label>
       <div class="pass-wrap">
-        <input id="gPass" type="password" placeholder="Enter passcode" maxlength="64" autocomplete="current-password">
+        <input id="gPass" type="password" placeholder="" maxlength="64" autocomplete="current-password">
         <button type="button" id="gEye" class="pass-eye" aria-label="Show passcode" aria-pressed="false" title="Show passcode">
           <svg id="gEyeIcon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
         </button>
@@ -606,6 +695,7 @@
     </div>
     <button id="gBtn" class="btn-primary">Open Family Tree</button>
     <div id="gErr"></div>
+    <div style="margin-top:14px;padding-top:10px;border-top:1px solid #f0ece3;display:flex;justify-content:flex-end"><button type="button" id="btnGateAdmin" style="border:none;background:transparent;color:var(--muted);font-size:11.5px;font-weight:700;cursor:pointer;opacity:0.65;display:inline-flex;align-items:center;gap:4px;padding:2px 4px" title="Admin Sign-In">🛡️ Admin</button></div>
   </div>
 </div>
 
@@ -652,15 +742,21 @@
     <button id="zHome" class="fit-btn" title="Focus Gen 0–2">Home</button>
     <button id="zFit" class="fit-btn" title="Fit whole tree">Fit</button>
   </div>
+  <button id="btnAdminCorner" class="admin-corner-btn" title="Admin Dashboard" aria-label="Admin Dashboard">
+    <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    <span id="adminCornerLbl">Admin</span>
+    <span id="adminCornerBadge" class="admin-badge" style="display:none">0</span>
+  </button>
   <!-- Hamburger Menu (My Profile -> Contributor Scores -> Share Branch) -->
   <div id="mapsMenu" role="menu">
+    <button class="mm-item" id="mmAdmin" style="display:none;color:#1d4ed8;font-weight:800"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Admin Dashboard<span id="mmAdminBadge" class="admin-badge" style="margin-left:auto;display:none">0</span></button>
     <button class="mm-item" id="mmProfile"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>My Profile &amp; Who Am I?</button>
-    <button class="mm-item" id="mmScores"><svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55-.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>Contributor Scores</button>
+    <button class="mm-item" id="mmScores"><svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55-.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>Scores &amp; Members</button>
     <button class="mm-item" id="mmYahrzeit"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Yahrzeit Calendar</button>
     <button class="mm-item" id="mmMap"><svg viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>Ancestral Towns Map<span class="soon-pill">Next</span></button>
     <button class="mm-item" id="mmPhotos"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Photos &amp; Gravestones<span class="soon-pill">Next</span></button>
-    <button class="mm-item" id="mmFeedback"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Ideas &amp; Report a Problem</button>
     <button class="mm-item" id="mmSources"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Sources Library</button>
+    <button class="mm-item" id="mmFeedback"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Ideas &amp; Report a Problem</button>
     <button class="mm-item" id="mmShare"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Share Branch</button>
   </div>
 
@@ -753,21 +849,21 @@
       conf1:"Birth date conflict: family testimony lists 6 Dec 1936 (Łańcut) vs. 26 Feb 1940 ('TIETSIN'/Tyczyn) in Nussen's 1948 IRO file + age 76 at April 2016 passing.",
       s2:"Shaindel Yaffah Aizenberg",d2:"d. 25 Dec 2016",h2:"שיינדל יפה אייזנברג",b2:"Har HaMenuchot, Jerusalem",m2:"Jerusalem / New York",
       sum2:"Maternal grandmother; daughter of Arye (Leo) Aizenberg and Rechel Katz. Confirmed via Har HaMenuchot burial record.",
-      conf2:"",status:"Confirmed"},
+      conf2:"",status:"Confirmed",src1:"Belz News Notice (24 Apr 2016): https://telegram.me/s/belz101?before=1162"},
     {id:"u_gen3_wind",gen:3,branch:"wind",direct:true,parents:["u_gen4_wind","u_gen4_epstein"],
       s1:"R' Hillel Wind",d1:"12 Jul 1913 Drohobycz – 5 Feb 1988 (17 Shevat 5748) Jer.",h1:"ר׳ הלל ווינד",b1:"Jerusalem",m1:"Drohobycz, Galicia → Jerusalem",
       sum1:"Born in Drohobycz, Galicia (1913); son of R' Yitzchak Yehuda Leib Wind and Cipra Segal. Settled in Jerusalem.",
       s2:"Esther Nechama Epstein",d2:"Jerusalem",h2:"אסתר נחמה עפשטיין",b2:"Jerusalem",m2:"Jerusalem",
-      sum2:"Daughter of Raavad R' Pinchas Epstein and Chaya Pessil Shlom of Jerusalem.",status:"Confirmed"},
+      sum2:"Daughter of Raavad R' Pinchas Epstein and Chaya Pessil Shlom of Jerusalem.",status:"Confirmed",src1:"Meorei Galicia (Vol. 2 cols. 830–832; Vol. 6 cols. 652–653): https://meoreigalicia.com/p/2083004 · Geni: https://www.geni.com/people/Rabbi-Hillel-Wind-Mshb-k-of-Belz-a-Ruv-Z-l/6000000050367639936"},
     {id:"u_gen3_barminka",gen:3,branch:"barminka",direct:true,parents:["u_gen4_barminka"],
       s1:"R' Yaakov Kopel HaLevi Barminka",d1:"19 Dec 1921 – 7 Mar 2016 (27 Adar I 5776) Bnei Brak",h1:"ר׳ יעקב קאפל הלוי ברמינקא",
       sum1:"Son of R' Chaim HaLevi Barminka HY\"D and Rivka Weitzner.",
-      s2:"Perl Pepi",d2:"",sum2:"Wife of R' Yaakov Kopel HaLevi Barminka; maternal family line open for research.",status:"Confirmed"},
+      s2:"Perl Pepi",d2:"",sum2:"Wife of R' Yaakov Kopel HaLevi Barminka; maternal family line open for research.",status:"Confirmed",src1:"BHOL (7 Mar 2016): https://www.bhol.co.il/news/203841 · HaModia / Avelim: https://avelim.co.il/%D7%99%D7%A2%D7%A7%D7%91-%D7%A7%D7%90%D7%A4%D7%9C-%D7%94%D7%9C%D7%95%D7%99-%D7%91%D7%A8%D7%9E%D7%99%D7%A0%D7%A7%D7%94-%D7%96%D7%9C/"},
     {id:"u_gen3_kornblau",gen:3,branch:"kornblau",direct:true,parents:["u_gen4_kornblau","u_gen4_reich"],
       s1:"Nussen (Natan) Kornblau",d1:"26 Mar 1908 Łańcut – 1975",h1:"ר׳ נתן קורנבלוי",m1:"Łańcut → Lemberg → Urals/Uzbekistan → Ulm DP (1948) → Israel / NY",
       sum1:"Born 26 Mar 1908 in Łańcut; son of Yehoshua (Osias) Kornblau and Rachela Gembaczyner. Documented in Łańcut conscription books (surname changed Schipper → Kornblau), 1910 census, and Arolsen CM/1 #79317931.",
       s2:"Baila Rivka Reich",d2:"2 Jun 1907 Rzeszów – 6 Sep 1988",h2:"ביילא רבקה רייך",m2:"Rzeszów / Tyczyn → Ulm DP → Israel / NY",
-      sum2:"Born 2 Jun 1907 in Rzeszów as Bella Rebeka; daughter of Salomon Reich and Sara Niche Silberberg. Surname officially corrected from Eller to Reich on 16 Apr 1928.",status:"Confirmed"},
+      sum2:"Born 2 Jun 1907 in Rzeszów as Bella Rebeka; daughter of Salomon Reich and Sara Niche Silberberg. Surname officially corrected from Eller to Reich on 16 Apr 1928.",status:"Confirmed",src1:"JewishGen Łańcut Yizkor Book (pp. 462–465): https://www.jewishgen.org/yizkor/lancut/lan452.html"},
     {id:"u_gen3_aizenberg",gen:3,branch:"aizenberg",direct:true,parents:["u_gen4_eisenberg","u_gen4_katz"],
       s1:"Arye (Leo) Aizenberg",d1:"5 Aug 1907 Mikstadt – 6 Jan 1974 Jer.",h1:"ר׳ אריה אייזנברג",b1:"Har HaMenuchot, Jerusalem (6 Jan 1974)",m1:"Mikstadt (Posen) → Berlin → Jerusalem",
       sum1:"Born 5 Aug 1907 in Mikstadt (Mixstadt), Posen; son of Benno (Burech Bendit) Eisenberg and Therese Florman. Settled in Jerusalem; documented in Meorei Galicia v.6 c.109–110.",
@@ -777,12 +873,12 @@
       s1:"R' Yitzchak Yehuda Leib Wind",d1:"Drohobycz · Yahrzeit: 14 Cheshvan (HY\"D)",h1:"ר׳ יצחק יהודה לייב ווינד",r1:"Shochet in Drohobycz",m1:"Rozdół → Drohobycz, Galicia",
       sum1:"Shochet in Drohobycz, Galicia; son of R' Eliyahu Shmuel Wien and Chana HaKohen.",
       s2:"Cipra Segal",d2:"Drohobycz",h2:"צפורה סג״ל",
-      sum2:"Daughter of Rav Elchanan 'Chuna' Segal and Lea Sternberg of Drohobycz.",status:"Confirmed"},
+      sum2:"Daughter of Rav Elchanan 'Chuna' Segal and Lea Sternberg of Drohobycz.",status:"Confirmed",src1:"Meorei Galicia (set yahrzeit 14 Cheshvan): https://meoreigalicia.com/p/2083004 · Drohobycz-Boryslaw Chart: https://drohobycz-boryslaw.org/wp-content/uploads/2025/05/familyshlager2.pdf"},
     {id:"u_gen4_epstein",gen:4,branch:"epstein",direct:true,parents:["u_gen5_epstein","u_gen5_shlom"],
       s1:"R' Pinchas Epstein",d1:"1887 Grajewo – 26 Dec 1969 (17 Tevet 5730) Jer.",h1:"ר׳ פנחס בן ר׳ ישעיה עפשטיין",r1:"Raavad of the Edah HaChareidis, Jerusalem",b1:"Har HaMenuchot, Jerusalem",m1:"Grajewo, Poland → Jerusalem",
       sum1:"Raavad of the Edah HaChareidis in Jerusalem; son of R' Yeshaya Epstein and Esther bat R' Chaim (confirmed in Levush Yesha 1930 front matter).",
       s2:"Chaya Pessil Shlom",d2:"d. 18 Shevat 1924/25 (~age 37)",h2:"חיה פעסיל שלם",b2:"Jerusalem · Yahrzeit: 18 Shevat",
-      sum2:"Daughter of R' Baruch Shlom and Gittel Shochet; passed away young (~age 37) on 18 Shevat 1924/25.",status:"Confirmed"},
+      sum2:"Daughter of R' Baruch Shlom and Gittel Shochet; passed away young (~age 37) on 18 Shevat 1924/25.",status:"Confirmed",src1:"Hebrew Wikipedia: https://he.wikipedia.org/wiki/%D7%A4%D7%A0%D7%97%D7%A1_%D7%90%D7%A4%D7%A9%D7%98%D7%99%D7%99%D7%9F · Chabad.org.il: https://www.chabad.org.il/Magazines/Article.asp?ArticleID=13982&CategoryID=2256"},
     {id:"u_gen4_barminka",gen:4,branch:"barminka",direct:true,parents:["u_gen5_barminka"],
       s1:"R' Chaim HaLevi Barminka HY\"D",d1:"b. 1902 Tornyospálca",h1:"ר׳ חיים הלוי ברמינקא הי״ד",m1:"Tornyospálca → Marghita",
       sum1:"Born 1902 in Tornyospálca; son of R' Yom Tov Lipa Barminka and Chaya Sarah Teitelbaum.",
@@ -827,12 +923,12 @@
       s1:"R' Yeshaya Epstein",d1:"~1840 Selets – 24 Apr 1915 (10 Iyar 5675) Jer.",h1:"ר׳ ישעיה בן ר׳ אברהם עפשטיין",r1:"Author of Levush Yesha (Jerusalem 1930)",b1:"Jerusalem (24 Apr 1915)",m1:"Selets (Grodno) → Białystok → Jerusalem",
       sum1:"Born ~1840 in Selets, Grodno district; son of R' Avraham Epstein; author of Levush Yesha (Jerusalem 1930).",
       s2:"Esther bat R' Chaim",d2:"Zupran – d. 21 Cheshvan Białystok",h2:"אסתר בת ר׳ חיים",b2:"Białystok (Yahrzeit: 21 Cheshvan)",
-      sum2:"From Zhuprany (Zupran); daughter of R' Chaim; passed away 21 Cheshvan in Białystok.",status:"Confirmed"},
+      sum2:"From Zhuprany (Zupran); daughter of R' Chaim; passed away 21 Cheshvan in Białystok.",status:"Confirmed",src1:"Levush Yesha (Jerusalem 1930) · Hebrew Wikipedia: https://he.wikipedia.org/wiki/%D7%A4%D7%A0%D7%97%D7%A1_%D7%90%D7%A4%D7%A9%D7%98%D7%99%D7%99%D7%9F"},
     {id:"u_gen5_shlom",gen:5,branch:"epstein",direct:true,parents:["u_gen6_shlom","u_gen6_shochet"],
       s1:"R' Baruch Shlom",d1:"c. 1857 Kelm → 1903 SA – 16 May 1927",h1:"ר׳ ברוך שלם",b1:"Brixton Cemetery, Johannesburg (14 Iyar 5687, Site SHE2)",m1:"Kelm, Lithuania → South Africa (1903) → Johannesburg",
       sum1:"Born c. 1857 in Kelm, Lithuania; son of R' Yitzchak Shlom; moved to South Africa in 1903 and died 16 May 1927 in Johannesburg.",
       s2:"Gittel Shochet",d2:"",h2:"גיטל שוחט",
-      sum2:"Daughter of R' Shabbtai Chaim Shochet (author of Zahav Shachut) and Rochel Apirion.",status:"Confirmed"},
+      sum2:"Daughter of R' Shabbtai Chaim Shochet (author of Zahav Shachut) and Rochel Apirion.",status:"Confirmed",src1:"SA Jewish Report (Brixton Cemetery, Johannesburg): https://www.sajr.co.za/community-lines-up-to-receive-brachot-from-renowned-rabbi/"},
     {id:"u_gen5_barminka",gen:5,branch:"barminka",direct:true,parents:["u_gen6_barminka","u_gen6_teitelbaum"],
       s1:"R' Yom Tov Lipa Barminka",d1:"~1868 Brid → Marghita",h1:"ר׳ יום טוב ליפא ברמינקא",m1:"Brid (Bereg) → Marghita",
       sum1:"Born ~1868 in Brid, Bereg County; son of R' Aharon Tzvi Barminka and Esther Mermelstein.",
@@ -871,10 +967,10 @@
       s1:"R' Aharon Tzvi Barminka",d1:"1842 – 1902 Brid",h1:"ר׳ אהרן צבי ברמינקא",b1:"Brid Cemetery (Alei Zikaron #21/#23)",
       sum1:"Son of R' Binyamin HaLevi Barminka and Pessil Horovic; verified via Alei Zikaron #21/#23 Brid gravestones and DAZO registers.",
       s2:"Esther Mermelstein",d2:"1841 – 1919 Brid",h2:"אסתר מערמעלשטיין",b2:"Brid Cemetery",
-      sum2:"Daughter of R' Yom Tov Lipa Mermelstein and Liba Steinberger.",status:"Confirmed"},
+      sum2:"Daughter of R' Yom Tov Lipa Mermelstein and Liba Steinberger.",status:"Confirmed",src1:"Geni (Brid Barminka-Horowitz): https://www.geni.com/people/Aharon-Tzvi-Barminka/4740718690180128571"},
     {id:"u_gen6_teitelbaum",gen:6,branch:"barminka",direct:true,parents:[],
       s1:"Moshe Teitelbaum",d1:"Bereg-Komlós H#6",sum1:"Head of Bereg-Komlós House #6; father of Chaya Sarah Teitelbaum and 5 siblings.",next1:"Pre-1867 Bereg-Komlós registers",
-      s2:"Liba Friedman",d2:"1843 – 9 Mar 1898 (15 Adar 5658) Komlós",sum2:"Wife of Moshe Teitelbaum in Bereg-Komlós House #6.",status:"Confirmed"},
+      s2:"Liba Friedman",d2:"1843 – 9 Mar 1898 (15 Adar 5658) Komlós",sum2:"Wife of Moshe Teitelbaum in Bereg-Komlós House #6.",status:"Confirmed",src2:"Geni (d. 9 Mar 1898 Komlós): https://www.geni.com/people/Liba-Teitelbaum/6000000192807628875"},
     {id:"u_gen6_reich",gen:6,branch:"kornblau",direct:true,parents:[],
       s1:"Salmen Reich",d1:"Rzeszów (mid-1800s)",sum1:"Father of Dawid Jozef Reich (b. 18 Mar 1854 Rzeszów).",next1:"Early 1800s Rzeszów vital registers",
       s2:"Roza",d2:"Rzeszów",sum2:"Mother of Dawid Jozef Reich (Rzeszów).",status:"Confirmed"},
@@ -888,7 +984,7 @@
     {id:"u_gen7_apirion",gen:7,branch:"epstein",direct:true,parents:["u_gen8_apirion"],
       s1:"R' Uri David Apirion",d1:"1809 Korelicze – 9 Oct 1894 (9 Tishrei 5655) Old Žagarė",h1:"ר׳ אורי דוד אפריון",r1:"Author of Apirion David (1872/73) & Nachalat Avot",m1:"Korelicze → Old Žagarė, Lithuania",
       sum1:"Author of Apirion David (1872/73) and Nachalat Avot; son of R' Yosef Apirion (Rabinowitz) of Korelicze.",
-      s2:"Chaya Devorah",d2:"d/o R' Shlomo Zalman",h2:"חיה דבורה",sum2:"Daughter of R' Shlomo Zalman; wife of R' Uri David Apirion.",status:"Confirmed"},
+      s2:"Chaya Devorah",d2:"d/o R' Shlomo Zalman",h2:"חיה דבורה",sum2:"Daughter of R' Shlomo Zalman; wife of R' Uri David Apirion.",status:"Confirmed",src1:"Apirion David (1872/73) · Hebrew Wikipedia: https://he.wikipedia.org/wiki/%D7%90%D7%95%D7%A8%D7%99_%D7%93%D7%95%D7%93_%D7%90%D7%A4%D7%A8%D7%99%D7%95%D7%9F"},
     {id:"u_gen7_barminka",gen:7,branch:"barminka",direct:true,parents:["u_gen8_yaakov"],
       s1:"R' Binyamin HaLevi Barminka",d1:"~1810 – 22 Nov 1882 Brid",h1:"ר׳ בנימין בן ר׳ יעקב הלוי ברמינקא",b1:"Brid Cemetery (22 Nov 1882 · Alei Zikaron #21)",
       sum1:"Son of R' Yaakov HaLevi (~1780s Brid); confirmed via Alei Zikaron #21 Brid gravestone.",
@@ -1122,16 +1218,7 @@
   }
 
   /* RESEARCH UPDATES LOG (SHOWN IN FEED ALONGSIDE FAMILY NOTES) */
-  const RESEARCH_UPDATES = [
-    {id:"ru1",ts:1798090000000,date:"Dec 24, 2026",branch:"kornblau",pid:"u_gen2_maternal",slot:1,pname:"Shloime (Salamon) Kornblau",title:"Unified Shloime & Salamon Kornblau",detail:"Belza News (24 Apr 2016) reports passing at age 76 (2016 − 76 = 1940), matching Salamon Kornblau b. 26 Feb 1940 in Nussen's 1948 IRO file."},
-    {id:"ru2",ts:1798089000000,date:"Dec 24, 2026",branch:"kornblau",pid:"u_gen6_reich",slot:1,pname:"Salmen Reich & Fischl Eller",title:"Extended Kornblau–Reich line to Gen 6",detail:"Restored Gen 5 Schulim Gembaczyner × Ryfka Schenkel, Dawid Jozef Reich × Schewa Eller, Chaim Rywen Silberberg × Eitla, and Gen 6 Salmen Reich × Roza & Fischl Eller."},
-    {id:"ru3",ts:1798088000000,date:"Dec 24, 2026",branch:"wind",pid:"u_gen6_sternberg",slot:1,pname:"Hersch Sternberg × Rifka Etla",title:"Extended Wind–Segal line to Gen 6",detail:"Added Lea Sternberg (b. 6 Apr 1848 Rudki #7) as wife of Rav Elchanan Segal plus her Gen 6 parents Hersch Sternberg (~1824–1882) × Rifka Etla."},
-    {id:"ru4",ts:1798003000000,date:"Dec 23, 2026",branch:"aizenberg",pid:"u_gen4_eisenberg",slot:1,pname:"Benno (Burech Bendit) Eisenberg",title:"Verified 1908 YIVO letters & 1918 Zürich burial",detail:"Confirmed Benno Eisenberg age 31 in 1908 Mixstadt letters (= 1877 Groß Bislaw birth) and 13 Dec 1918 Zürich burial notice."},
-    {id:"ru5",ts:1798002000000,date:"Dec 23, 2026",branch:"aizenberg",pid:"u_col_louis_eisenberg",slot:1,pname:"Louis Eisenberg",title:"Corrected Groß Bislaw birth scan date",detail:"Primary Groß Bislaw civil birth scan reads 26 Dec 1874 (correcting summary index's 25 Dec 1874)."},
-    {id:"ru6",ts:1798001000000,date:"Dec 23, 2026",branch:"barminka",pid:"u_gen7_barminka",slot:1,pname:"R' Binyamin HaLevi Barminka",title:"Confirmed Brid gravestones up to Gen 8",detail:"Alei Zikaron #21/#23 Brid cemetery records confirm R' Binyamin HaLevi (~1810–1882) son of Gen 8 R' Yaakov HaLevi (~1780s)."},
-    {id:"ru7",ts:1798000000000,date:"Dec 23, 2026",branch:"epstein",pid:"u_gen9_shraga",slot:1,pname:"R' Shraga Feivel ABD Raseiniai",title:"Verified Gen 9 Epstein–Shochet–Apirion chain",detail:"Confirmed through Levush Yesha (1930), Zahav Shachut (1916), and Apirion David (1872/73) primary scans."},
-    {id:"ru8",ts:1797999000000,date:"Dec 23, 2026",branch:"wind",pid:"u_col_yitzchak_wind_g2",slot:1,pname:"R' Yitzchak Yehuda Wind",title:"Added Feb 2025 Jerusalem passing record",detail:"Verified 9 Feb 2025 passing of Eliezer Wind's brother R' Yitzchak Yehuda Wind in Jerusalem."}
-  ];
+  const RESEARCH_UPDATES = [];
 
   let COMMENTS = [];
   let MODE = "direct";
@@ -1145,11 +1232,13 @@
   }
   let SHOW_UNCONF = false;
   let BRANCH = "all";
-  let USER_NAME = "Preview User";
+  let USER_NAME = "";
   let USER_HANDLE = "";
   const IS_LIVE_SITE = true;
   let USER_PASSCODE = "";
   let LIVE_LEADERBOARD = [];
+  let LIVE_SOURCES = [];
+  let SHOWN_MSG_IDS = {};
   function apiPost(payload){
     const body = Object.assign({ passcode: USER_PASSCODE }, payload);
     return fetch(APPS_SCRIPT_URL, {
@@ -1179,11 +1268,25 @@
     return apiPost({ action: "bootstrap", username: USER_HANDLE }).then(function(res){
       if (!res || !res.ok) return;
       if (Array.isArray(res.units) && res.units.length >= 20) {
+        const localById = {};
+        UNITS.forEach(function(u){ localById[u.id] = u; });
         UNITS.length = 0;
-        res.units.forEach(function(u){ UNITS.push(u); });
+        res.units.forEach(function(u){
+          const prev = localById[u.id];
+          if (prev && !u.living) {
+            if (!u.src1 && prev.src1) u.src1 = prev.src1;
+            if (!u.src2 && prev.src2) u.src2 = prev.src2;
+          }
+          UNITS.push(u);
+        });
       }
       if (Array.isArray(res.comments)) COMMENTS = res.comments;
       if (Array.isArray(res.leaderboard)) LIVE_LEADERBOARD = res.leaderboard;
+      if (Array.isArray(res.sources)) LIVE_SOURCES = res.sources;
+      if (Array.isArray(res.messages) && res.messages.length) {
+        const nextMsg = res.messages.find(function(m){ return m && m.id && !SHOWN_MSG_IDS[m.id]; });
+        if (nextMsg) showAssistantNotice(nextMsg);
+      }
       renderTree();
       updateFeedBadge();
     }).catch(function(){});
@@ -1348,12 +1451,12 @@
 
   const $ = function(q){ return document.getElementById(q); };
 
-  function showToast(msg){
+  function showToast(msg, ms){
     const el = $("toast");
     el.textContent = msg;
     el.style.display = "block";
     clearTimeout(window._tt);
-    window._tt = setTimeout(function(){ el.style.display = "none"; }, 2600);
+    window._tt = setTimeout(function(){ el.style.display = "none"; }, ms || 4500);
   }
 
   function esc(s){
@@ -1759,7 +1862,7 @@
         if (curr.x < prev.x + prev.w + 24) curr.x = prev.x + prev.w + 24;
       }
 
-      // Center Gen 1 parents & Gen 0 Arye Wind cleanly under Gen 2 paternal & maternal
+      // Center Gen 1 parents & Gen 0 root cleanly under Gen 2 paternal & maternal
       if (byId["u_gen1_parents"]) {
         const sz = cardSize(byId["u_gen1_parents"]);
         const g2p = pos["u_gen2_paternal"], g2m = pos["u_gen2_maternal"];
@@ -1806,7 +1909,7 @@
         const parP = meU.parents && meU.parents[0] ? pos[meU.parents[0]] : null;
         const rowY = PAD_Y + (maxGen - meU.gen) * ROW_H;
         if (meU.parents && meU.parents[0] === "u_gen1_parents" && pos["u_p001"]) {
-          // Sibling of Arye Wind: pair cleanly side-by-side centered under u_gen1_parents!
+          // Gen 0 sibling: pair cleanly side-by-side centered under u_gen1_parents!
           const aP = pos["u_p001"];
           const parCx = parP ? (parP.x + parP.w / 2) : (aP.x + aP.w / 2);
           const totW = aP.w + SIB_GAP + sz.w;
@@ -2253,7 +2356,7 @@
 
       html += '<div class="box"><h4>Add Note or Story for ' + esc(name) + '</h4>'
         + '<div class="form-grid">'
-        + '<select id="nTag"><option value="New Info">New Info (+10)</option><option value="Family Story / Memory">Family Story / Memory (+10)</option><option value="Correction">Correction (+5)</option><option value="Confirm">Confirm (+3)</option><option value="Question / Lead">Question / Lead (+1)</option></select>'
+        + '<select id="nTag"><option value="New Info">New Info (+10)</option><option value="Family Story / Memory">Family Story / Memory (+10)</option><option value="Correction">Correction (+5)</option><option value="Confirm">Confirm (+3)</option><option value="Question / Lead">Question / Research Lead (+3)</option></select>'
         + '<select id="nConf"><option>Firsthand</option><option>Family Memory</option><option>Record / Photo</option><option>Not Sure</option></select>'
         + '</div>'
         + '<textarea id="nText" placeholder="Share a fact, date, story, or correction for ' + esc(name) + '..."></textarea>'
@@ -2313,16 +2416,32 @@
     if ($("nSend")) $("nSend").addEventListener("click", function(){
       const txt = ($("nText").value || "").trim();
       if (!txt) { showToast("Please type a note first."); return; }
-      const dStr = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-      COMMENTS.unshift({
-        ts: Date.now(), date: dStr, branch: u.branch || "all",
-        from: USER_NAME, pid: pKey, pname: name, tag: $("nTag").value,
-        conf: $("nConf").value, text: txt, status: "Pending"
+      const tagVal = $("nTag").value;
+      const confVal = $("nConf").value;
+      const btn = $("nSend");
+      btn.disabled = true; btn.textContent = "Saving...";
+      const nowTs = Date.now();
+      const dStr = new Date(nowTs).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+      apiPost({ action: "add_comment", pid: pKey, author: USER_NAME, username: USER_HANDLE, tag: tagVal, conf: confVal, text: txt }).then(function(r){
+        if (r && !r.ok) {
+          btn.disabled = false; btn.textContent = "Save Note (Pending Review)";
+          showToast(r.error || "Could not save note.");
+          return;
+        }
+        COMMENTS.unshift({
+          id: (r && r.id) || ("local_" + nowTs),
+          ts: nowTs, date: dStr, branch: u.branch || "all",
+          from: USER_NAME, username: USER_HANDLE, pid: pKey, pname: name, tag: tagVal,
+          conf: confVal, text: txt, polished: "", status: "pending"
+        });
+        renderTree();
+        openPerson(uid, sNum);
+        updateFeedBadge();
+        showToast("Saved for " + name + "! Pending admin review.");
+      }).catch(function(){
+        btn.disabled = false; btn.textContent = "Save Note (Pending Review)";
+        showToast("Connection error — please try again.");
       });
-      renderTree();
-      openPerson(uid, sNum);
-      updateFeedBadge();
-      showToast("Preview note added for " + name + "!");
     });
   }
 
@@ -2340,16 +2459,59 @@
       + '<button type="button" id="shAllPill" class="b-chip' + (selectedBranch === "all" ? ' active' : '') + '" style="height:26px;padding:0 10px;font-size:11.5px;border-radius:999px;border:1px solid var(--line);cursor:pointer">Whole Family Tree</button>'
       + '</div>'
       + '<div class="pop-grid" id="shGrid" style="margin-bottom:12px">' + chipsHtml + '</div>'
-      + '<input id="shUrl" class="txt-in" readonly style="margin-bottom:10px;background:#f6f4ef">'
+      + '<div style="margin-bottom:10px;padding:10px 12px;border-radius:10px;background:#f6f4ef;border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px">'
+      + '<a id="shPreviewLink" href="https://our-familytree.github.io/" target="_blank" rel="noopener noreferrer" style="font-weight:800;font-size:13.5px;color:#1d4ed8;text-decoration:none">🔗 Our Family Tree</a>'
+      + '<span style="font-size:11px;color:var(--muted)">Ready to share</span>'
+      + '</div>'
       + '<div style="display:flex;gap:8px;flex-wrap:wrap">'
       + '<button class="btn-sm" id="shCopy">Copy Link</button>'
       + '<button class="btn-ghost" id="shMsg">Copy Invite Message</button>'
+      + (navigator.share ? '<button class="btn-ghost" id="shNative">Share ↗</button>' : '')
       + '</div></div>';
     openDrawer("Share Family Tree", "Deep-link by branch (opens in Direct Line)", html);
 
+    let currentShareUrl = "https://our-familytree.github.io/";
+    let currentShareLabel = "Our Family Tree";
+    function copyRichExecFallback(htmlStr, plainStr){
+      try {
+        const box = document.createElement("div");
+        box.contentEditable = "true";
+        box.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0;pointer-events:none";
+        box.innerHTML = htmlStr;
+        document.body.appendChild(box);
+        const range = document.createRange();
+        range.selectNodeContents(box);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        const ok = document.execCommand("copy");
+        sel.removeAllRanges();
+        document.body.removeChild(box);
+        if (ok) return;
+      } catch(e){}
+      copyText(plainStr);
+    }
+    function copyRich(htmlStr, plainStr){
+      if (navigator.clipboard && window.ClipboardItem) {
+        try {
+          const item = new ClipboardItem({
+            "text/html": new Blob([htmlStr], { type: "text/html" }),
+            "text/plain": new Blob([plainStr], { type: "text/plain" })
+          });
+          navigator.clipboard.write([item]).catch(function(){ copyRichExecFallback(htmlStr, plainStr); });
+          return;
+        } catch(e){}
+      }
+      copyRichExecFallback(htmlStr, plainStr);
+    }
     function syncShareUI(){
-      const base = "https://arye-wind.github.io/family-tree/";
-      $("shUrl").value = base + (selectedBranch !== "all" ? ("?branch=" + encodeURIComponent(selectedBranch)) : "");
+      const base = (window.location.protocol.indexOf("http") === 0 ? (window.location.origin + window.location.pathname) : "https://our-familytree.github.io/");
+      currentShareUrl = base + (selectedBranch !== "all" ? ("?branch=" + encodeURIComponent(selectedBranch)) : "");
+      currentShareLabel = selectedBranch === "all" ? "Our Family Tree" : ("Our Family Tree — " + (BRANCH_LABELS[selectedBranch] || selectedBranch));
+      if ($("shPreviewLink")) {
+        $("shPreviewLink").href = currentShareUrl;
+        $("shPreviewLink").textContent = "🔗 " + currentShareLabel;
+      }
       $("shAllPill").classList.toggle("active", selectedBranch === "all");
       $("shAllPill").style.background = (selectedBranch === "all") ? "#1c1917" : "#faf9f6";
       $("shAllPill").style.color = (selectedBranch === "all") ? "#fff" : "#292524";
@@ -2363,12 +2525,20 @@
     $("shGrid").querySelectorAll(".pop-item").forEach(function(btn){
       btn.addEventListener("click", function(){ selectedBranch = btn.getAttribute("data-shb"); syncShareUI(); });
     });
-    $("shCopy").addEventListener("click", function(){ copyText($("shUrl").value); showToast("Link copied!"); });
-    $("shMsg").addEventListener("click", function(){
-      const lbl = BRANCH_LABELS[selectedBranch] || "Family Tree";
-      copyText("Check out our interactive " + lbl + ": " + $("shUrl").value + " — ask me for the family passcode to open it!");
-      showToast("Invite message copied!");
+    $("shCopy").addEventListener("click", function(){
+      copyText(currentShareUrl);
+      showToast("Link copied! Paste into WhatsApp, SMS, or Email — it stays clickable.");
     });
+    $("shMsg").addEventListener("click", function(){
+      const msg = "Check out " + currentShareLabel + ":\n" + currentShareUrl + "\nAsk me for the family passcode to open it!";
+      copyText(msg);
+      showToast("Invite message with clickable link copied!");
+    });
+    if ($("shNative") && navigator.share) {
+      $("shNative").addEventListener("click", function(){
+        navigator.share({ title: currentShareLabel, text: "Check out " + currentShareLabel + " — ask me for the family passcode!", url: currentShareUrl }).catch(function(){});
+      });
+    }
   }
 
   /* LOGIN-SESSION UNREAD TRACKING: 0 ON FIRST VISIT, SHOWS ONLY NEW ITEMS BETWEEN VISITS, CLEARS WHEN EXITING FEED */
@@ -2415,9 +2585,15 @@
       allItems.push({ kind:"research", ts: r.ts || 0, date: r.date, branch: r.branch, pid: r.pid, slot: r.slot, pname: r.pname, title: r.title, text: r.detail, isNew: (r.ts || 0) > LAST_SEEN_TS });
     });
     COMMENTS.forEach(function(c){
-      if (c.pid === "__app_feedback__") return;
-      const dStr = c.date || "Today";
-      allItems.push({ kind:"notes", ts: c.ts || Date.now(), date: dStr, branch: c.branch || "all", pid: c.pid, slot: 1, pname: c.pname, title: c.from + " · " + c.tag, text: c.text, isNew: (c.ts || 0) > LAST_SEEN_TS });
+      if (c.pid === "__app_feedback__" || c.pid === "__new_member__") return;
+      const parts = String(c.pid || "").split("__");
+      const baseUid = parts[0] || "";
+      const cSlot = parts[1] === "2" ? 2 : 1;
+      const cUnit = UNITS.find(function(x){ return x.id === baseUid; });
+      const resolvedName = c.pname || (cUnit ? (cSlot === 2 && cUnit.s2 ? cUnit.s2 : cUnit.s1) : "Family Tree");
+      const resolvedBranch = c.branch || (cUnit ? cUnit.branch : "all");
+      const dStr = c.date || (c.ts ? new Date(c.ts).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "Today");
+      allItems.push({ kind:"notes", ts: c.ts || Date.now(), date: dStr, branch: resolvedBranch, pid: baseUid || c.pid, slot: cSlot, pname: resolvedName, title: (c.from || "Family Member") + " · " + (c.tag || "Note"), text: c.polished || c.text, isNew: (c.ts || 0) > LAST_SEEN_TS });
     });
     allItems.sort(function(a, b){ return b.ts - a.ts; });
 
@@ -2496,7 +2672,7 @@
     $("fBranchGrid").querySelectorAll(".pop-item").forEach(function(btn){
       btn.addEventListener("click", function(){ feedBranch = btn.getAttribute("data-fb"); openFeed(); });
     });
-    $("fSearch").addEventListener("input", function(){ feedQuery = $("fSearch").value; openFeed(); });
+    $("fSearch").addEventListener("input", function(){ feedQuery = $("fSearch").value; openFeed(); const el = $("fSearch"); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } });
     $("drBody").querySelectorAll(".upd-card").forEach(function(card){
       card.addEventListener("click", function(){
         markFeedRead();
@@ -2513,10 +2689,24 @@
     $("mSend").addEventListener("click", function(){
       const txt = ($("mText").value || "").trim();
       if (!txt) { showToast("Type a suggestion first."); return; }
-      const dStr = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-      COMMENTS.unshift({ ts: Date.now(), date: dStr, branch: (feedBranch && feedBranch !== "all") ? feedBranch : "all", from: USER_NAME, pid: "GENERAL", pname: "Missing Person", tag: "New Info / Person", conf: "Pretty Sure", text: txt, status: "Pending" });
-      openFeed();
-      showToast("Preview suggestion added!");
+      const btn = $("mSend");
+      btn.disabled = true; btn.textContent = "Sending...";
+      const nowTs = Date.now();
+      const dStr = new Date(nowTs).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+      const bVal = (feedBranch && feedBranch !== "all") ? feedBranch : "all";
+      apiPost({ action: "add_comment", pid: "__general__", author: USER_NAME, username: USER_HANDLE, tag: "New Info", conf: "Missing Person / General", text: txt }).then(function(r){
+        if (r && !r.ok) {
+          btn.disabled = false; btn.textContent = "Submit Suggestion";
+          showToast(r.error || "Could not send suggestion.");
+          return;
+        }
+        COMMENTS.unshift({ id: (r && r.id) || ("local_" + nowTs), ts: nowTs, date: dStr, branch: bVal, from: USER_NAME, username: USER_HANDLE, pid: "__general__", pname: "Missing Person", tag: "New Info", conf: "Missing Person / General", text: txt, polished: "", status: "pending" });
+        openFeed();
+        showToast("Suggestion sent! Pending admin review.");
+      }).catch(function(){
+        btn.disabled = false; btn.textContent = "Submit Suggestion";
+        showToast("Connection error — please try again.");
+      });
     });
   }
 
@@ -2643,7 +2833,7 @@
         list.push({
           uid: u.id, slot: slot, name: name, gen: u.gen, branch: u.branch, unit: u,
           hm: parsed.hm, hd: parsed.hd, hy: parsed.hy, wasLeap: parsed.wasLeap,
-          hebDisp: parsed.hebDisp, nextFmt: nxt ? nxt.fmt : "", daysAway: nxt ? nxt.daysAway : 999
+          hebDisp: parsed.hebDisp, nextFmt: nxt ? nxt.fmt : "", nextRD: nxt ? nxt.rd : 0, daysAway: nxt ? nxt.daysAway : 999
         });
       });
     });
@@ -2653,7 +2843,15 @@
 
   let yahrScope = "direct";
   let yahrChecked = null;
+  function yahrAddedStorageKey(){ return "ft_yahr_added_v1_" + (USER_HANDLE || "default"); }
+  function loadYahrAdded(){
+    try { return JSON.parse(localStorage.getItem(yahrAddedStorageKey()) || "{}") || {}; } catch(e){ return {}; }
+  }
+  function saveYahrAdded(map){
+    try { localStorage.setItem(yahrAddedStorageKey(), JSON.stringify(map || {})); } catch(e){}
+  }
   function openYahrzeits(){
+    const addedMap = loadYahrAdded();
     const allY = extractYahrzeits();
     const myDirect = getActiveDirectSet(true) || {};
     const mySide = getActiveSideSet() || {};
@@ -2664,81 +2862,72 @@
     }
     function pad2(n){ return n < 10 ? "0" + n : String(n); }
     const whoLbl = (function(){
-      if (!ME || !ME.uid) return "Arye Wind";
+      if (!ME || !ME.uid) return (USER_NAME || "Your Family Tree");
       const mu = UNITS.find(function(x){ return x.id === ME.uid; });
-      if (!mu) return "Arye Wind";
+      if (!mu) return (USER_NAME || "Your Family Tree");
       return ME.mode === "child" ? ("Child of " + (mu.s2 ? mu.s1 + " × " + mu.s2 : mu.s1)) : (ME.slot === 2 && mu.s2 ? mu.s2 : mu.s1);
     })();
     function getCheckedItems(){ return scoped.filter(function(y){ return !!yahrChecked[y.uid + "__" + y.slot]; }); }
-    function buildCalLinks(){
-      const picked = getCheckedItems();
-      const skipped = scoped.filter(function(y){ return !yahrChecked[y.uid + "__" + y.slot]; });
-      const anchorUid = (ME && ME.uid) ? ME.uid : "u_p001";
-      let qStr = "action=ics&cal=hebrew&scope=" + encodeURIComponent(yahrScope) + "&anchor=" + encodeURIComponent(anchorUid);
-      if (skipped.length > 0) {
-        const skipStr = skipped.map(function(y){ return y.uid + "_" + y.slot; }).join(",");
-        const idsStr = picked.map(function(y){ return y.uid + "_" + y.slot; }).join(",");
-        if (idsStr.length < skipStr.length) qStr = "action=ics&cal=hebrew&ids=" + encodeURIComponent(idsStr);
-        else qStr += "&skip=" + encodeURIComponent(skipStr);
-      }
-      const feedUrl = APPS_SCRIPT_URL + "?" + qStr;
-      return {
-        count: picked.length, picked: picked,
-        gcalUrl: "https://calendar.google.com/calendar/render?cid=" + encodeURIComponent(feedUrl),
-        appleUrl: feedUrl.replace(/^https?:\/\//, "webcal://")
-      };
-    }
-    const initLinks = buildCalLinks();
+    const initCount = getCheckedItems().length;
 
-    let html = '<div class="box"><h4>Personalized For: ' + esc(whoLbl) + ' (Jewish Dates)</h4>'
+    let html = '<div class="box" style="padding:12px">'
+      + '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">'
+      + '<h4 style="margin:0">' + esc(whoLbl) + ' · Jewish Dates</h4>'
+      + '<span id="ySelCount" style="font-size:11.5px;font-weight:700;color:var(--muted)">' + initCount + '/' + scoped.length + ' checked · ' + scoped.filter(function(y){ return !!addedMap[y.uid + '__' + y.slot]; }).length + ' added</span>'
+      + '</div>'
       + '<div class="yahr-seg" role="tablist">'
       + '<button type="button" data-yscope="direct" class="' + (yahrScope === "direct" ? "active" : "") + '">Direct Ancestors</button>'
       + '<button type="button" data-yscope="side" class="' + (yahrScope === "side" ? "active" : "") + '">My Side (All Relatives)</button>'
       + '</div>'
-      + '<div class="yahr-toolbar">'
-      + '<span id="ySelCount" style="font-size:12.5px;font-weight:700;color:var(--ink)">' + initLinks.count + ' of ' + scoped.length + ' selected</span>'
-      + '<span style="display:flex;gap:6px"><button type="button" class="miss-fill" id="yCheckAll">Select All</button><button type="button" class="miss-fill" id="yUncheckAll">Uncheck All</button></span></div>'
       + '<div class="yahr-cal-actions">'
-      + '<a id="yGcalBtn" class="btn-gcal' + (initLinks.count ? '' : ' disabled') + '" href="' + esc(initLinks.gcalUrl) + '" target="_blank" rel="noopener noreferrer">📅 Add to Google Calendar (' + initLinks.count + ' checked)</a>'
-      + '<div class="btn-ical-row">'
-      + '<a id="yAppleBtn" class="btn-apple-cal' + (initLinks.count ? '' : ' disabled') + '" href="' + esc(initLinks.appleUrl) + '">🍎 Add to Apple / iPhone Calendar</a>'
-      + '<button type="button" id="yIcsFallback" class="yahr-dl-fallback">or save 10-yr .ics</button>'
+      + '<button type="button" id="yDownloadCal" class="btn-gcal' + (initCount ? '' : ' disabled') + '">⬇️ Download Checked Yahrzeits (' + initCount + ')</button>'
+      + '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px">'
+      + '<span style="font-size:11px;color:var(--muted)">Or tap <strong>+ Google Cal</strong> on any row for 1-click add</span>'
+      + '<span style="display:flex;gap:5px"><button type="button" class="miss-fill" id="yCheckAll">All</button><button type="button" class="miss-fill" id="yUncheckAll">None</button></span>'
       + '</div></div>'
-      + '<p style="font-size:11.5px;color:var(--muted);margin-top:7px">Synced on exact <strong>Hebrew dates</strong> for the next 10 Hebrew years — opens Google Calendar directly with zero file upload.</p>'
+      + '<div id="yStepHint" class="yahr-step-hint"></div>'
       + '</div>';
 
-    html += '<div class="box"><h4>Upcoming ' + (yahrScope === "direct" ? "Direct Ancestor" : "My Side") + ' Yahrzeits (' + scoped.length + ')</h4>';
     if (!scoped.length) {
-      html += '<p style="color:var(--muted)">No dated yahrzeits recorded for this selection yet.</p>';
+      html += '<div class="box"><p style="color:var(--muted)">No dated yahrzeits recorded for this selection yet.</p></div>';
     } else {
+      html += '<div class="yahr-list">';
       scoped.forEach(function(y){
         const key = y.uid + "__" + y.slot;
         const isChk = !!yahrChecked[key];
         const rel = computeRelationship(y.uid, y.slot);
-        html += '<div class="note-card"><div class="yahr-row">'
+        const shortNext = y.nextFmt ? y.nextFmt.replace(/^[A-Za-z]+,\s*/, "") : "";
+        let gcalHref = "";
+        if (y.nextRD) {
+          const gd1 = rdToGregDate(y.nextRD), gd2 = rdToGregDate(y.nextRD + 1);
+          const ds1 = gd1.getUTCFullYear() + pad2(gd1.getUTCMonth() + 1) + pad2(gd1.getUTCDate());
+          const ds2 = gd2.getUTCFullYear() + pad2(gd2.getUTCMonth() + 1) + pad2(gd2.getUTCDate());
+          const gTitle = "Yahrzeit - " + y.name + " (" + y.hebDisp + ")";
+          const gDet = (rel ? rel + " — " : "") + "Jewish Date: " + y.hebDisp;
+          gcalHref = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(gTitle) + "&dates=" + ds1 + "/" + ds2 + "&details=" + encodeURIComponent(gDet);
+        }
+        html += '<div class="yahr-item">'
           + '<input type="checkbox" class="yahr-cb" data-ykey="' + esc(key) + '"' + (isChk ? ' checked' : '') + '>'
-          + '<div style="flex:1;min-width:0">'
-          + '<div class="note-meta"><span><strong>' + esc(y.name) + '</strong>' + (rel ? '<span class="yahr-rel-pill">' + esc(rel) + '</span>' : '') + '</span><span>Gen ' + y.gen + '</span></div>'
-          + '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;flex-wrap:wrap">'
-          + '<span style="font-size:12.5px;color:var(--ink)">🕯️ <strong>' + esc(y.hebDisp) + '</strong><br><span style="font-size:11.5px;color:var(--muted)">Next: ' + esc(y.nextFmt) + (y.daysAway === 0 ? ' (Today!)' : (' · in ' + y.daysAway + 'd')) + '</span></span>'
-          + '<button type="button" class="miss-fill" data-yjump="' + esc(y.uid) + '" data-yslot="' + y.slot + '">Open</button>'
-          + '</div></div></div></div>';
+          + '<div class="yahr-main" data-yjump="' + esc(y.uid) + '" data-yslot="' + y.slot + '">'
+          + '<div class="yahr-name">' + esc(y.name) + '</div>'
+          + '<div class="yahr-sub">Gen ' + y.gen + (rel ? ' · ' + esc(rel) : '') + '</div>'
+          + '</div>'
+          + '<div class="yahr-date-col">'
+          + '<div class="yahr-heb-pill" data-yjump="' + esc(y.uid) + '" data-yslot="' + y.slot + '">' + esc(y.hebDisp) + '</div>'
+          + '<div class="yahr-next-txt" data-yjump="' + esc(y.uid) + '" data-yslot="' + y.slot + '">' + esc(shortNext) + (y.daysAway === 0 ? ' · Today' : (' · ' + y.daysAway + 'd')) + '</div>'
+          + (addedMap[key] ? '<button type="button" class="yahr-added-btn" data-yunmark="' + esc(key) + '" title="Already added — tap to mark not added">✓ Added</button>' : (gcalHref ? '<a class="yahr-gcal-btn" data-ymark="' + esc(key) + '" href="' + gcalHref + '" target="_blank" rel="noopener noreferrer">+ Google Cal</a>' : ''))
+          + '</div></div>';
       });
+      html += '</div>';
     }
-    html += '</div>';
-    openDrawer("Yahrzeit Calendar", "Jewish-date reminders · 1-tap sync", html);
+    openDrawer("Yahrzeit Calendar", "Jewish-date reminders · Tap any row to view card", html);
 
     function syncCalBtns(){
-      const st = buildCalLinks();
-      if ($("ySelCount")) $("ySelCount").textContent = st.count + " of " + scoped.length + " selected";
-      if ($("yGcalBtn")) {
-        $("yGcalBtn").textContent = "📅 Add to Google Calendar (" + st.count + " checked)";
-        $("yGcalBtn").setAttribute("href", st.gcalUrl);
-        $("yGcalBtn").classList.toggle("disabled", st.count === 0);
-      }
-      if ($("yAppleBtn")) {
-        $("yAppleBtn").setAttribute("href", st.appleUrl);
-        $("yAppleBtn").classList.toggle("disabled", st.count === 0);
+      const n = getCheckedItems().length;
+      if ($("ySelCount")) $("ySelCount").textContent = n + "/" + scoped.length + " checked · " + scoped.filter(function(y){ return !!loadYahrAdded()[y.uid + "__" + y.slot]; }).length + " added";
+      if ($("yDownloadCal")) {
+        $("yDownloadCal").textContent = "⬇️ Download Checked Yahrzeits (" + n + ")";
+        $("yDownloadCal").classList.toggle("disabled", n === 0);
       }
     }
     $("drBody").querySelectorAll("[data-yscope]").forEach(function(btn){
@@ -2761,27 +2950,41 @@
       $("drBody").querySelectorAll(".yahr-cb").forEach(function(cb){ cb.checked = false; });
       syncCalBtns();
     });
-    $("drBody").querySelectorAll("[data-yjump]").forEach(function(btn){
-      btn.addEventListener("click", function(){
-        const jid = btn.getAttribute("data-yjump"), jslot = Number(btn.getAttribute("data-yslot") || 1);
+    $("drBody").querySelectorAll("[data-yjump]").forEach(function(el){
+      el.addEventListener("click", function(){
+        const jid = el.getAttribute("data-yjump"), jslot = Number(el.getAttribute("data-yslot") || 1);
         ensureUnitVisible(jid); openPerson(jid, jslot);
       });
     });
-    $("yIcsFallback").addEventListener("click", function(){
+    $("drBody").querySelectorAll("[data-ymark]").forEach(function(el){
+      el.addEventListener("click", function(){
+        const mk = el.getAttribute("data-ymark");
+        const m = loadYahrAdded(); m[mk] = Date.now(); saveYahrAdded(m);
+        setTimeout(openYahrzeits, 150);
+      });
+    });
+    $("drBody").querySelectorAll("[data-yunmark]").forEach(function(el){
+      el.addEventListener("click", function(){
+        const mk = el.getAttribute("data-yunmark");
+        const m = loadYahrAdded(); delete m[mk]; saveYahrAdded(m);
+        showToast("Unmarked — you can add this yahrzeit again.");
+        openYahrzeits();
+      });
+    });
+    $("yDownloadCal").addEventListener("click", function(){
       const picked = getCheckedItems();
       if (!picked.length) { showToast("Check at least one yahrzeit first."); return; }
       const now = new Date();
       const curHy = rdToHebrew(gregToRD(now.getFullYear(), now.getMonth() + 1, now.getDate())).hy;
-      const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Our Family Tree//Jewish Yahrzeits//EN","X-WR-CALNAME:Family Yahrzeits"];
+      const stamp = now.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+      const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Our Family Tree//Jewish Yahrzeits//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Family Yahrzeits"];
       picked.forEach(function(y){
         const rel = computeRelationship(y.uid, y.slot);
         for (let hy = curHy; hy < curHy + 10; hy++) {
           const rd = yahrzeitRDInYear(hy, y.hm, y.hd, y.wasLeap);
-          const d = rdToGregDate(rd);
-          const dEnd = rdToGregDate(rd + 1);
+          const d = rdToGregDate(rd), dEnd = rdToGregDate(rd + 1);
           const dt = d.getUTCFullYear() + pad2(d.getUTCMonth() + 1) + pad2(d.getUTCDate());
           const dtEnd = dEnd.getUTCFullYear() + pad2(dEnd.getUTCMonth() + 1) + pad2(dEnd.getUTCDate());
-          const stamp = now.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
           const desc = (rel ? rel + " — " : "") + "Jewish Date: " + y.hebDisp;
           lines.push("BEGIN:VEVENT","UID:" + y.uid + "_" + y.slot + "_" + hy + "@ourfamilytree","DTSTAMP:" + stamp,"DTSTART;VALUE=DATE:" + dt,"DTEND;VALUE=DATE:" + dtEnd,"SUMMARY:Yahrzeit - " + y.name.replace(/[,;]/g, "") + " (" + y.hebDisp.replace(/[,;]/g, "") + ")","DESCRIPTION:" + desc.replace(/[,;]/g, ""),"END:VEVENT");
         }
@@ -2789,27 +2992,110 @@
       lines.push("END:VCALENDAR");
       const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
       const blobUrl = URL.createObjectURL(blob);
-      const a = document.createElement("a"); a.href = blobUrl; a.download = "family-yahrzeits-hebrew-10yr.ics";
+      const a = document.createElement("a"); a.href = blobUrl; a.download = "family-yahrzeits.ics";
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
       setTimeout(function(){ URL.revokeObjectURL(blobUrl); }, 10000);
-      showToast("Saved 10-year Jewish-date .ics file!");
+      if ($("yStepHint")) {
+        $("yStepHint").style.display = "block";
+        $("yStepHint").innerHTML = "<div style=\"font-weight:800;margin-bottom:4px\">✓ Saved <code>family-yahrzeits.ics</code> (" + picked.length + " yahrzeits)</div>"
+          + "<div style=\"margin-bottom:8px\"><strong>Step 2 (Google Calendar):</strong> Tap below → <em>Select file from your computer</em> → pick <code>family-yahrzeits.ics</code> → <em>Import</em>. <span style=\"color:#047857\">(iPhone/Mac: just open the downloaded file.)</span></div>"
+          + "<a class=\"btn-gcal\" style=\"text-decoration:none;background:#059669\" href=\"https://calendar.google.com/calendar/u/0/r/settings/export\" target=\"_blank\" rel=\"noopener noreferrer\">📅 Step 2: Open Google Calendar Import ↗</a>"
+          + "<button type=\"button\" id=\"yMarkBulkAdded\" class=\"btn-ghost\" style=\"width:100%;margin-top:6px;font-size:11.5px;padding:6px 10px\">✓ I Imported Them — Mark " + picked.length + " as Added</button>";
+        if ($("yMarkBulkAdded")) {
+          $("yMarkBulkAdded").addEventListener("click", function(){
+            const mAdd = loadYahrAdded();
+            picked.forEach(function(y){ mAdd[y.uid + "__" + y.slot] = Date.now(); });
+            saveYahrAdded(mAdd);
+            showToast("Marked " + picked.length + " yahrzeits as Added!");
+            openYahrzeits();
+          });
+        }
+      }
+      showToast("Downloaded family-yahrzeits.ics (" + picked.length + " yahrzeits).");
     });
   }
 
+  let srcQuery = "";
   function openSourcesLibrary(){
     const items = [];
+    const citeRe = /DAZO|JRI-Poland|JewishGen|Levush Yesha|Apirion David|Zahav Shachut|Yizkor|Geni|Wikipedia|Meorei|BHOL|HaModia|CAHJP|H#\d+|#\d+|scan|vital|register|cemetery|Har HaMenuchot|Har HaZeitim|Brixton|Ponevezh|Yad Vashem|Gesher Galicia|AGAD|BillionGraves|FindAGrave|Hevra|Chevra|GenTeam|Census|Sefer|Responsa|Kevarim|Matzeva|PSA|USC|Metrykal|Archive|Holocaust|Memorial|Shoah|Av Beis Din|Dayan|Rebbe/i;
     UNITS.forEach(function(u){
       if (u.living) return;
-      if (u.src1) items.push({ uid: u.id, slot: 1, name: u.s1, gen: u.gen, src: u.src1 });
-      if (u.s2 && u.src2) items.push({ uid: u.id, slot: 2, name: u.s2, gen: u.gen, src: u.src2 });
+      [[1, u.s1, u.src1, u.b1, u.sum1, u.r1], [2, u.s2, u.src2, u.b2, u.sum2, u.r2]].forEach(function(p){
+        const slot = p[0], name = p[1], srcTxt = p[2], bur = p[3], sum = p[4], role = p[5];
+        if (!name) return;
+        if (srcTxt) {
+          items.push({ uid: u.id, slot: slot, name: name, gen: u.gen, kind: "link", txt: srcTxt });
+        } else if (sum && citeRe.test(sum)) {
+          items.push({ uid: u.id, slot: slot, name: name, gen: u.gen, kind: "cite", txt: sum });
+        } else if (bur && citeRe.test(bur)) {
+          items.push({ uid: u.id, slot: slot, name: name, gen: u.gen, kind: "cite", txt: "Burial record: " + bur });
+        } else if (role && citeRe.test(role)) {
+          items.push({ uid: u.id, slot: slot, name: name, gen: u.gen, kind: "cite", txt: "Works / Role: " + role });
+        }
+      });
     });
-    let html = '<div class="box"><h4>Verified Primary Source Links (' + items.length + ')</h4>';
-    if (!items.length) html += '<p style="color:var(--muted)">Primary source links will appear here as archive URLs are added.</p>';
-    else items.forEach(function(it){
-      html += '<div class="note-card src-list"><div class="note-meta"><span><strong>' + esc(it.name) + '</strong> · Gen ' + it.gen + '</span><button type="button" class="miss-fill" data-sjump="' + esc(it.uid) + '" data-sslot="' + it.slot + '">Open</button></div><div class="note-text">' + linkify(it.src) + '</div></div>';
-    });
+    // Merge live verified rows from Google Sheets 'Breakthroughs & Sources' (deduplicated)
+    if (Array.isArray(LIVE_SOURCES) && LIVE_SOURCES.length) {
+      const seenSrc = {};
+      items.forEach(function(it){ seenSrc[it.txt.toLowerCase().slice(0, 80)] = true; });
+      LIVE_SOURCES.forEach(function(ls){
+        const combined = (ls.summary ? (ls.summary + " — ") : "") + ls.source;
+        const k = combined.toLowerCase().slice(0, 80);
+        if (seenSrc[k]) return;
+        seenSrc[k] = true;
+        items.push({ uid: "", slot: 1, name: ls.branch || "Verified Archive", gen: 99, kind: /https?:\/\//i.test(ls.source) ? "link" : "cite", txt: combined });
+      });
+    }
+    // Sort clickable primary links first, then archival citations by generation
+    items.sort(function(a, b){ return (a.kind === b.kind ? (a.gen - b.gen || a.name.localeCompare(b.name)) : (a.kind === "link" ? -1 : 1)); });
+
+    const q = srcQuery.trim().toLowerCase();
+    const shown = q ? items.filter(function(it){ return (it.name + " " + it.txt + " gen " + it.gen).toLowerCase().indexOf(q) !== -1; }) : items;
+
+    let html = '<div class="box" style="padding:10px 12px">'
+      + '<input id="srcSearch" type="text" class="me-picker-search" style="margin-bottom:0" placeholder="🔍 Search sources, towns, books, or names..." value="' + esc(srcQuery) + '">'
+      + '</div>'
+      + '<div class="box"><h4>Verified Archives &amp; Citations (' + shown.length + ')</h4>';
+    if (!shown.length) {
+      html += '<p style="color:var(--muted)">No matching sources found.</p>';
+    } else {
+      function classifySourceDoc(t){
+        const s = String(t || "");
+        if (/marriage|married|ketubah|wedding|nisuin/i.test(s)) return "💍 Marriage Record";
+        if (/burial|gravestone|matzeva|cemetery|kevarim|Har HaMenuchot|Har HaZeitim|BillionGraves|FindAGrave|Hevra|Chevra|yahrzeit/i.test(s)) return "🪦 Gravestone / Burial";
+        if (/yad vashem|holocaust|shoah|testimony|page of testimony|auschwitz|belzec/i.test(s)) return "🕯️ Testimony / Shoah";
+        if (/birth|vital|register|DAZO|AGAD|JRI-Poland|PSA|USC|Metrykal|scan/i.test(s)) return "📜 Vital Register";
+        if (/sefer|responsa|Levush Yesha|Apirion David|Zahav Shachut|Av Beis Din|Dayan|Rebbe|Meorei/i.test(s)) return "📖 Rabbinic Sefer";
+        if (/yizkor|memorial book/i.test(s)) return "📚 Yizkor Book";
+        if (/census|directory|address/i.test(s)) return "🏛️ Census / Archive";
+        return "📄 Verified Source";
+      }
+      shown.forEach(function(it){
+        const docBadge = classifySourceDoc(it.txt);
+        const urls = String(it.txt || "").match(/https?:\/\/[^\s),;]+/g) || [];
+        let cleanSummary = String(it.txt || "").replace(/https?:\/\/[^\s),;]+/g, "").replace(/[—–-]\s*$/g, "").replace(/\s{2,}/g, " ").trim();
+        if (cleanSummary.length > 145) cleanSummary = cleanSummary.slice(0, 142).trim() + "...";
+        const linkBtns = urls.map(function(u){
+          let host = "Open Source";
+          try { host = new URL(u).hostname.replace(/^www\./, ""); } catch(e){}
+          return '<a class="yahr-gcal-btn" style="margin-top:5px;margin-right:5px" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">↗ ' + esc(host) + '</a>';
+        }).join("");
+        html += '<div class="note-card src-list">'
+          + '<div class="note-meta"><span><strong>' + esc(it.name) + '</strong>' + (it.gen < 90 ? (' · Gen ' + it.gen) : '') + '</span>'
+          + (it.uid ? '<button type="button" class="miss-fill" data-sjump="' + esc(it.uid) + '" data-sslot="' + it.slot + '">View Card</button>' : '')
+          + '</div>'
+          + '<div style="margin:4px 0"><span style="display:inline-block;padding:2px 7px;border-radius:6px;background:#fef3c7;color:#92400e;font-size:10.5px;font-weight:800">' + esc(docBadge) + '</span></div>'
+          + (cleanSummary ? '<div class="note-text" style="font-size:12px;line-height:1.4">' + esc(cleanSummary) + '</div>' : '')
+          + (linkBtns ? '<div>' + linkBtns + '</div>' : '')
+          + '</div>';
+      });
+    }
     html += '</div>';
-    openDrawer("Sources Library", "Verified archival records & primary links", html);
+    openDrawer("Sources Library", "Verified archival links & primary citations", html);
+    if ($("srcSearch")) {
+      $("srcSearch").addEventListener("input", function(){ srcQuery = this.value; openSourcesLibrary(); const el = $("srcSearch"); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } });
+    }
     $("drBody").querySelectorAll("[data-sjump]").forEach(function(btn){
       btn.addEventListener("click", function(){
         const jid = btn.getAttribute("data-sjump"), jslot = Number(btn.getAttribute("data-sslot") || 1);
@@ -2837,7 +3123,7 @@
     const myFb = COMMENTS.filter(function(c){ return c.pid === "__app_feedback__"; });
     const html = '<div class="box"><h4>Choose Feedback Type</h4>'
       + '<div class="me-mode-grid" style="margin-bottom:8px">'
-      + '<button type="button" class="me-mode-btn active" data-fbtype="idea"><span>💡</span><span>Recommend an Idea <strong>(+10 pts)</strong></span></button>'
+      + '<button type="button" class="me-mode-btn active" data-fbtype="idea"><span>💡</span><span>Recommend an Idea <strong>(+5 pts)</strong></span></button>'
       + '<button type="button" class="me-mode-btn" data-fbtype="bug"><span>🐛</span><span>Report a Problem <strong>(+5 pts)</strong></span></button>'
       + '</div>'
       + '<textarea id="fbText" placeholder="Share your idea to make the Family Tree even better..."></textarea>'
@@ -2845,12 +3131,12 @@
       + '<button type="button" class="btn-sm" id="fbSend" style="width:100%">Submit (Pending Review)</button></div>'
       + '<div class="box"><h4>Your Submitted Ideas &amp; Reports (' + myFb.length + ')</h4>'
       + (!myFb.length
-          ? '<p style="color:var(--muted)">Approved ideas earn <strong>+10 pts</strong> and approved bug reports earn <strong>+5 pts</strong> on the Family Leaderboard.</p>'
+          ? '<p style="color:var(--muted)">Approved ideas earn <strong>+5 pts</strong> and approved bug reports earn <strong>+5 pts</strong> on the Family Leaderboard.</p>'
           : myFb.map(function(n){
               return '<div class="note-card pending"><div class="note-meta"><span>' + esc(n.from) + ' · ' + esc(n.tag) + '</span><span>⏳ Pending</span></div><div class="note-text">' + esc(n.text) + '</div></div>';
             }).join(""))
       + '</div>';
-    openDrawer("Ideas & Report a Problem", "Earn +10 pts for ideas · +5 pts for bug reports", html);
+    openDrawer("Ideas & Report a Problem", "Earn +5 pts for ideas or bug reports", html);
     $("drBody").querySelectorAll("[data-fbtype]").forEach(function(btn){
       btn.addEventListener("click", function(){
         fbType = btn.getAttribute("data-fbtype");
@@ -2863,32 +3149,557 @@
     $("fbSend").addEventListener("click", function(){
       const txt = ($("fbText").value || "").trim();
       if (!txt) { showToast("Please write your idea or problem first."); return; }
-      COMMENTS.unshift({
-        pid: "__app_feedback__",
-        from: USER_NAME,
-        tag: fbType === "idea" ? "Feature Idea (+10)" : "Bug Report (+5)",
-        conf: ctxInfo,
-        text: txt,
-        ts: Date.now(),
-        status: "pending"
+      const btn = $("fbSend");
+      btn.disabled = true; btn.textContent = "Sending...";
+      const tagStr = fbType === "idea" ? "Feature Idea (+5)" : "Bug Report (+5)";
+      const nowTs = Date.now();
+      apiPost({ action: "add_comment", pid: "__app_feedback__", author: USER_NAME, username: USER_HANDLE, tag: tagStr, conf: ctxInfo, text: txt }).then(function(r){
+        if (r && !r.ok) {
+          btn.disabled = false; btn.textContent = fbType === "idea" ? "Submit Idea" : "Send Report";
+          showToast(r.error || "Could not submit.");
+          return;
+        }
+        COMMENTS.unshift({
+          id: (r && r.id) || ("local_" + nowTs),
+          pid: "__app_feedback__",
+          from: USER_NAME,
+          username: USER_HANDLE,
+          tag: tagStr,
+          conf: ctxInfo,
+          text: txt,
+          polished: "",
+          ts: nowTs,
+          status: "pending"
+        });
+        showToast(fbType === "idea" ? "Idea submitted! (+5 pts once approved)" : "Problem reported! (+5 pts once approved)");
+        openFeedback();
+      }).catch(function(){
+        btn.disabled = false; btn.textContent = fbType === "idea" ? "Submit Idea" : "Send Report";
+        showToast("Connection error — please try again.");
       });
-      apiPost({ action: "add_comment", pid: "__app_feedback__", author: USER_NAME, username: USER_HANDLE, tag: fbType === "idea" ? "Feature Idea (+10)" : "Bug Report (+5)", conf: ctxInfo, text: txt }).catch(function(){});
-      showToast(fbType === "idea" ? "Idea submitted! (+10 pts once approved)" : "Problem reported! (+5 pts once approved)");
-      openFeedback();
     });
   }
 
-  function openScores(){
-    const html = '<div class="box"><h4>How Points Work</h4><p>Approved contributions earn points: <strong>+10</strong> New Info, Story, or New Idea · <strong>+5</strong> Correction or Bug Report · <strong>+3</strong> Confirm · <strong>+1</strong> Question/Lead.</p></div>'
-      + '<div class="box"><h4>Family Leaderboard</h4>' + (!LIVE_LEADERBOARD.length ? '<p style="color:var(--muted)">No approved points yet — be the first to contribute a fact, story, or idea!</p>' : LIVE_LEADERBOARD.map(function(r, i){ return '<div class="note-card"><div class="note-meta"><span><strong>#' + (i+1) + ' ' + esc(r.name) + '</strong> (@' + esc(r.username) + ')</span><span style="color:#1d4ed8;font-weight:800">' + r.score + ' pts</span></div></div>'; }).join("")) + '</div>';
-    openDrawer("Family Scores", "Verified contributors", html);
+  function showAssistantNotice(msg){
+    SHOWN_MSG_IDS[msg.id] = true;
+    const old = document.getElementById("ftAsstModal");
+    if (old) old.remove();
+    const wrap = document.createElement("div");
+    wrap.id = "ftAsstModal";
+    wrap.style.cssText = "position:fixed;inset:0;z-index:10020;background:rgba(15,23,42,0.45);display:flex;align-items:center;justify-content:center;padding:16px";
+    wrap.innerHTML = '<div style="background:#fff;border-radius:16px;max-width:400px;width:100%;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,0.22);border:1px solid #e7e2d8">'
+      + '<div style="display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;background:#eff6ff;color:#1d4ed8;font-size:11px;font-weight:800;margin-bottom:10px">✨ ' + esc(msg.title || "Family Tree Assistant") + '</div>'
+      + '<div style="font-size:13.5px;line-height:1.55;color:#1c1917;margin-bottom:16px;white-space:pre-line">' + esc(msg.body) + '</div>'
+      + '<button type="button" id="ftAsstOk" class="btn-primary" style="width:100%">Got it</button>'
+      + '</div>';
+    document.body.appendChild(wrap);
+    document.getElementById("ftAsstOk").addEventListener("click", function(){
+      wrap.remove();
+      apiPost({ action: "mark_message_read", id: msg.id, username: USER_HANDLE }).catch(function(){});
+    });
+  }
+
+  /* ======================== ADMIN STATE & DASHBOARD ======================== */
+  let ADMIN_PASS = "";
+  let ADMIN_QUEUE = [];
+  let ADMIN_MEMBERS = [];
+  let ADMIN_STATS = null;
+  let ADMIN_TAB = "all";
+  let ADMIN_SELECTED = {};
+  let ADMIN_POLISHED = {};
+
+  function loadAdminSession(){
+    try {
+      const p = sessionStorage.getItem("ft_admin_pass_v4");
+      if (p) ADMIN_PASS = p;
+    } catch(e){}
+  }
+  function saveAdminSession(p){
+    ADMIN_PASS = p || "";
+    try {
+      if (ADMIN_PASS) sessionStorage.setItem("ft_admin_pass_v4", ADMIN_PASS);
+      else sessionStorage.removeItem("ft_admin_pass_v4");
+    } catch(e){}
+    syncAdminUI();
+  }
+  function syncAdminUI(){
+    const unlocked = !!ADMIN_PASS;
+    const corner = $("btnAdminCorner");
+    if (corner) corner.classList.toggle("is-admin", unlocked);
+    const mm = $("mmAdmin");
+    if (mm) mm.style.display = unlocked ? "flex" : "none";
+    const cnt = ADMIN_QUEUE.length;
+    ["adminCornerBadge", "mmAdminBadge"].forEach(function(id){
+      const el = $(id);
+      if (!el) return;
+      el.textContent = String(cnt);
+      el.style.display = (unlocked && cnt > 0) ? "inline-flex" : "none";
+    });
+  }
+  function refreshAdminQueue(openAfter){
+    if (!ADMIN_PASS) return Promise.resolve(false);
+    return apiPost({ action: "admin_queue", admin_passcode: ADMIN_PASS }).then(function(res){
+      if (!res || !res.ok) {
+        saveAdminSession("");
+        if (openAfter) showToast((res && res.error) || "Incorrect Admin password.");
+        return false;
+      }
+      ADMIN_QUEUE = Array.isArray(res.pending) ? res.pending : [];
+      ADMIN_MEMBERS = Array.isArray(res.members) ? res.members : [];
+      ADMIN_STATS = res.stats || null;
+      syncAdminUI();
+      if (openAfter) openAdminDashboard();
+      return true;
+    }).catch(function(){
+      if (openAfter) showToast("Could not reach server for Admin queue.");
+      return false;
+    });
+  }
+  function openAdminGate(){
+    if (ADMIN_PASS) {
+      refreshAdminQueue(true);
+      return;
+    }
+    const html = '<div class="box"><h4>🛡️ Admin Sign-In</h4>'
+      + '<p style="margin-bottom:10px;color:var(--muted)">Enter your separate Admin password to unlock the pending queue, approve or dismiss items, and send selected items straight to Gemini. You remain signed in normally as well.</p>'
+      + '<div class="pass-wrap" style="margin-bottom:10px"><input id="admPassIn" type="password" class="txt-in" placeholder="" autocomplete="current-password">'
+      + '<button type="button" id="admEye" class="pass-eye" aria-label="Show admin password"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div>'
+      + '<button type="button" class="btn-sm" id="admUnlockBtn" style="width:100%">Unlock Admin Dashboard</button>'
+      + '<div id="admErr" style="color:#dc2626;font-size:12px;margin-top:8px;font-weight:600"></div></div>';
+    openDrawer("Admin Access", "Private administrator controls", html);
+    $("admEye").addEventListener("click", function(){
+      const inp = $("admPassIn");
+      inp.type = inp.type === "password" ? "text" : "password";
+    });
+    function tryUnlock(){
+      const p = ($("admPassIn").value || "").trim();
+      if (!p) { $("admErr").textContent = "Enter your Admin password."; return; }
+      $("admErr").textContent = "";
+      $("admUnlockBtn").disabled = true;
+      $("admUnlockBtn").textContent = "Verifying...";
+      apiPost({ action: "admin_queue", admin_passcode: p }).then(function(res){
+        $("admUnlockBtn").disabled = false;
+        $("admUnlockBtn").textContent = "Unlock Admin Dashboard";
+        if (!res || !res.ok) { $("admErr").textContent = (res && res.error) || "Incorrect Admin password."; return; }
+        ADMIN_QUEUE = Array.isArray(res.pending) ? res.pending : [];
+      ADMIN_MEMBERS = Array.isArray(res.members) ? res.members : [];
+        ADMIN_STATS = res.stats || null;
+        ADMIN_SELECTED = {};
+        ADMIN_QUEUE.forEach(function(it){ ADMIN_SELECTED[it.id] = true; });
+        saveAdminSession(p);
+        showToast("Admin mode unlocked!");
+        openAdminDashboard();
+      }).catch(function(){
+        $("admUnlockBtn").disabled = false;
+        $("admUnlockBtn").textContent = "Unlock Admin Dashboard";
+        $("admErr").textContent = "Connection error — please try again.";
+      });
+    }
+    $("admUnlockBtn").addEventListener("click", tryUnlock);
+    $("admPassIn").addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); tryUnlock(); } });
+    if ($("admPassIn").focus) $("admPassIn").focus();
+  }
+  function classifyPendingItem(it){
+    const pid = String(it.pid || ""), tag = String(it.tag || "").toLowerCase();
+    if (pid === "__new_member__" || tag.indexOf("new family member") !== -1) return "member";
+    if (pid === "__app_feedback__" || tag.indexOf("idea") !== -1 || tag.indexOf("bug") !== -1) return "feedback";
+    if (tag.indexOf("story") !== -1) return "story";
+    return "note";
+  }
+  function buildGeminiPromptForItems(items){
+    const lines = [
+      "I am sending you " + items.length + " pending item(s) from my Family Tree Admin Dashboard (https://our-familytree.github.io/).",
+      "Please review each item, verify/research any genealogy facts, polish any Family Stories cleanly while keeping original wording, prepare any approved living child rows for Tree Data, and keep memory + Tree Data synced:",
+      ""
+    ];
+    items.forEach(function(it, i){
+      const kind = classifyPendingItem(it);
+      const baseUid = String(it.pid || "").split("__")[0];
+      const u = UNITS.find(function(x){ return x.id === baseUid; });
+      const targetName = u ? (u.s2 ? u.s1 + " × " + u.s2 : u.s1) : it.pid;
+      lines.push((i + 1) + ". [" + kind.toUpperCase() + " | ID: " + it.id + "]");
+      lines.push("   - Submitted by: " + it.author + " (@" + it.username + ")");
+      lines.push("   - Tag / Confidence: " + it.tag + (it.conf ? " (" + it.conf + ")" : ""));
+      lines.push("   - Target: " + targetName + " (" + it.pid + ")" + (it.parent_uid ? " | Parent Unit: " + it.parent_uid : ""));
+      lines.push("   - Content: " + it.text);
+      if (ADMIN_POLISHED[it.id] || it.polished) lines.push("   - Draft Polished Summary: " + (ADMIN_POLISHED[it.id] || it.polished));
+      lines.push("");
+    });
+    return lines.join("\n");
+  }
+  function openAdminDashboard(){
+    if (!ADMIN_PASS) { openAdminGate(); return; }
+    const counts = { all: ADMIN_QUEUE.length, note: 0, story: 0, member: 0, feedback: 0 };
+    ADMIN_QUEUE.forEach(function(it){ counts[classifyPendingItem(it)]++; });
+    const shown = ADMIN_QUEUE.filter(function(it){ return ADMIN_TAB === "all" || classifyPendingItem(it) === ADMIN_TAB; });
+    const selItems = shown.filter(function(it){ return !!ADMIN_SELECTED[it.id]; });
+
+    let html = '<div class="box" style="padding:12px">'
+      + '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap">'
+      + '<h4 style="margin:0">🛡️ Waiting For Your Review (' + ADMIN_QUEUE.length + ')</h4>'
+      + '<span style="display:flex;gap:5px">'
+      + '<button type="button" class="miss-fill" id="admRefresh">↻ Refresh</button>'
+      + (ADMIN_STATS && ADMIN_STATS.sheetUrl ? '<a class="miss-fill" href="' + esc(ADMIN_STATS.sheetUrl) + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Sheet ↗</a>' : '')
+      + '<button type="button" class="miss-fill" id="admLock">Lock</button>'
+      + '</span></div>'
+      + '<div class="adm-tabs">'
+      + '<button type="button" class="adm-tab' + (ADMIN_TAB==="all"?" active":"") + '" data-atab="all">All (' + counts.all + ')</button>'
+      + '<button type="button" class="adm-tab' + (ADMIN_TAB==="note"?" active":"") + '" data-atab="note">Notes (' + counts.note + ')</button>'
+      + '<button type="button" class="adm-tab' + (ADMIN_TAB==="story"?" active":"") + '" data-atab="story">Stories (' + counts.story + ')</button>'
+      + '<button type="button" class="adm-tab' + (ADMIN_TAB==="member"?" active":"") + '" data-atab="member">New Members (' + counts.member + ')</button>'
+      + '<button type="button" class="adm-tab' + (ADMIN_TAB==="feedback"?" active":"") + '" data-atab="feedback">Ideas &amp; Bugs (' + counts.feedback + ')</button>'
+      + '<button type="button" class="adm-tab' + (ADMIN_TAB==="members"?" active":"") + '" data-atab="members">👥 Members (' + ADMIN_MEMBERS.length + ')</button>'
+      + '</div>'
+      + '<div class="yahr-toolbar" style="margin-bottom:8px">'
+      + '<span id="admSelLbl" style="font-size:12px;font-weight:700">' + selItems.length + ' of ' + shown.length + ' selected</span>'
+      + '<span style="display:flex;gap:5px"><button type="button" class="miss-fill" id="admSelAll">Select All</button><button type="button" class="miss-fill" id="admSelNone">Clear</button></span>'
+      + '</div>'
+      + '<button type="button" id="admSendGemini" class="btn-gemini' + (selItems.length ? '' : ' disabled') + '">✨ Send Selected to Gemini (' + selItems.length + ')</button>'
+      + '<div style="display:flex;gap:6px;margin-top:7px">'
+      + '<button type="button" id="admBatchApprove" class="btn-approve" style="flex:1' + (selItems.length ? '' : ';opacity:0.45;pointer-events:none') + '">✅ Approve Selected (' + selItems.length + ')</button>'
+      + '<button type="button" id="admBatchReject" class="btn-reject" style="flex:1' + (selItems.length ? '' : ';opacity:0.45;pointer-events:none') + '">❌ Dismiss Selected</button>'
+      + '</div></div>';
+
+    if (ADMIN_TAB === "members") {
+      if (!ADMIN_MEMBERS.length) {
+        html += '<div class="box"><p style="color:var(--muted)">No saved members yet.</p></div>';
+      } else {
+        ADMIN_MEMBERS.forEach(function(m){
+          const lastD = m.last_seen ? String(m.last_seen).slice(0, 10) : "—";
+          html += '<div class="adm-item">'
+            + '<div class="note-meta"><span><strong>' + esc(m.display_name) + '</strong> <span style="color:var(--muted)">@' + esc(m.username) + '</span></span><span style="color:#1d4ed8;font-weight:800">' + (m.score || 0) + ' pts</span></div>'
+            + '<div style="font-size:11.5px;color:var(--muted);margin:3px 0 8px">Last active: ' + esc(lastD) + '</div>'
+            + '<div style="display:flex;gap:6px;flex-wrap:wrap">'
+            + '<button type="button" class="miss-fill" data-medit="' + esc(m.username) + '">✏️ Edit</button>'
+            + '<button type="button" class="miss-fill" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe" data-mmsg="' + esc(m.username) + '">✉️ Message as Assistant</button>'
+            + '<button type="button" class="miss-fill" style="background:#fef2f2;color:#b91c1c;border-color:#fecaca" data-mdel="' + esc(m.username) + '">🗑️ Delete</button>'
+            + '</div></div>';
+        });
+      }
+    } else if (!shown.length) {
+      html += '<div class="box"><p style="color:var(--muted)">Nothing waiting in this category — you&#39;re all caught up!</p></div>';
+    } else {
+      shown.forEach(function(it){
+        const kind = classifyPendingItem(it);
+        const isChk = !!ADMIN_SELECTED[it.id];
+        const baseUid = String(it.pid || "").split("__")[0];
+        const u = UNITS.find(function(x){ return x.id === baseUid; });
+        const targetLbl = kind === "feedback" ? "App Feedback" : (kind === "member" ? "New Family Member" : (u ? (u.s2 ? u.s1 + " × " + u.s2 : u.s1) : it.pid));
+        const polVal = ADMIN_POLISHED[it.id] !== undefined ? ADMIN_POLISHED[it.id] : (it.polished || "");
+        html += '<div class="adm-item"><div class="adm-item-head">'
+          + '<input type="checkbox" class="yahr-cb adm-cb" data-aid="' + esc(it.id) + '"' + (isChk ? ' checked' : '') + '>'
+          + '<div style="flex:1;min-width:0">'
+          + '<div class="note-meta"><span><strong>' + esc(targetLbl) + '</strong> · ' + esc(it.tag) + '</span><span>@' + esc(it.username) + '</span></div>'
+          + '<div style="font-size:11.5px;color:var(--muted);margin-bottom:4px">From: ' + esc(it.author) + (it.conf ? ' · ' + esc(it.conf) : '') + '</div>'
+          + '<div class="note-text">' + esc(it.text) + '</div>'
+          + (kind === "story" ? ('<textarea class="adm-pol" data-polid="' + esc(it.id) + '" style="margin-top:8px;min-height:56px;font-size:12.5px" placeholder="Optional: paste or edit clean polished summary before approving...">' + esc(polVal) + '</textarea>') : '')
+          + '<div class="adm-actions">'
+          + '<button type="button" class="btn-approve" data-one-app="' + esc(it.id) + '">✅ Approve</button>'
+          + '<button type="button" class="btn-reject" data-one-rej="' + esc(it.id) + '">❌ Dismiss</button>'
+          + '<button type="button" class="miss-fill" data-one-gem="' + esc(it.id) + '">✨ Send to Gemini</button>'
+          + '</div></div></div></div>';
+      });
+    }
+    openDrawer("Admin Dashboard", "Private moderation & Gemini handoff", html);
+
+    function syncAdmBtns(){
+      const curSel = shown.filter(function(it){ return !!ADMIN_SELECTED[it.id]; });
+      if ($("admSelLbl")) $("admSelLbl").textContent = curSel.length + " of " + shown.length + " selected";
+      if ($("admSendGemini")) {
+        $("admSendGemini").textContent = "✨ Send Selected to Gemini (" + curSel.length + ")";
+        $("admSendGemini").classList.toggle("disabled", curSel.length === 0);
+      }
+      if ($("admBatchApprove")) {
+        $("admBatchApprove").textContent = "✅ Approve Selected (" + curSel.length + ")";
+        $("admBatchApprove").style.opacity = curSel.length ? "1" : "0.45";
+        $("admBatchApprove").style.pointerEvents = curSel.length ? "auto" : "none";
+      }
+      if ($("admBatchReject")) {
+        $("admBatchReject").style.opacity = curSel.length ? "1" : "0.45";
+        $("admBatchReject").style.pointerEvents = curSel.length ? "auto" : "none";
+      }
+    }
+    function sendItemsToGemini(list){
+      if (!list.length) { showToast("Select at least one item first."); return; }
+      const prompt = buildGeminiPromptForItems(list);
+      copyText(prompt);
+      showToast("Copied " + list.length + " item(s) — opening Gemini! Just paste & send.");
+      window.open("https://gemini.google.com/app", "_blank", "noopener,noreferrer");
+    }
+    function runModerate(ids, decision){
+      if (!ids.length) return;
+      const polMap = {};
+      ids.forEach(function(id){ if (ADMIN_POLISHED[id] !== undefined) polMap[id] = ADMIN_POLISHED[id]; });
+      apiPost({ action: "admin_moderate", admin_passcode: ADMIN_PASS, ids: ids, decision: decision, polished_map: polMap }).then(function(res){
+        if (!res || !res.ok) { showToast((res && res.error) || "Update failed."); return; }
+        showToast((decision === "approved" ? "Approved " : "Dismissed ") + res.updated + " item(s)!");
+        syncFromServer();
+        refreshAdminQueue(true);
+      }).catch(function(){ showToast("Connection error."); });
+    }
+
+    $("admRefresh").addEventListener("click", function(){ refreshAdminQueue(true); });
+    $("admLock").addEventListener("click", function(){ saveAdminSession(""); closeDrawer(); showToast("Admin mode locked — back to plain view."); });
+    $("drBody").querySelectorAll("[data-medit]").forEach(function(b){
+      b.addEventListener("click", function(){
+        const uKey = b.getAttribute("data-medit");
+        const m = ADMIN_MEMBERS.find(function(x){ return x.username === uKey; });
+        if (!m) return;
+        const eHtml = '<div style="margin-bottom:10px"><button type="button" class="btn-ghost" id="admMemBack">← Back to Members</button></div>'
+          + '<div class="box"><h4>✏️ Edit Member @' + esc(m.username) + '</h4>'
+          + '<div style="margin-bottom:8px"><div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px">USERNAME (a–z, 0–9)</div><input id="aeUser" class="txt-in" value="' + esc(m.username) + '"></div>'
+          + '<div style="margin-bottom:8px"><div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px">DISPLAY NAME</div><input id="aeDisp" class="txt-in" value="' + esc(m.display_name) + '"></div>'
+          + '<div style="margin-bottom:10px"><div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px">BASE SCORE</div><input id="aeScore" type="number" class="txt-in" value="' + (m.score || 0) + '"></div>'
+          + '<button type="button" class="btn-sm" id="aeSave" style="width:100%">Save Changes</button></div>';
+        openDrawer("Edit Member", "@" + m.username, eHtml);
+        $("admMemBack").addEventListener("click", function(){ ADMIN_TAB = "members"; openAdminDashboard(); });
+        $("aeSave").addEventListener("click", function(){
+          const nu = ($("aeUser").value || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+          const nd = ($("aeDisp").value || "").trim() || nu;
+          const ns = Number($("aeScore").value || 0);
+          $("aeSave").disabled = true; $("aeSave").textContent = "Saving...";
+          apiPost({ action: "admin_edit_member", admin_passcode: ADMIN_PASS, current_username: m.username, new_username: nu, display_name: nd, score: ns }).then(function(r){
+            if (!r || !r.ok) { $("aeSave").disabled = false; $("aeSave").textContent = "Save Changes"; showToast((r && r.error) || "Could not save."); return; }
+            showToast("Member updated!");
+            ADMIN_TAB = "members";
+            refreshAdminQueue(true);
+            syncFromServer();
+          }).catch(function(){ $("aeSave").disabled = false; $("aeSave").textContent = "Save Changes"; showToast("Connection error."); });
+        });
+      });
+    });
+    $("drBody").querySelectorAll("[data-mdel]").forEach(function(b){
+      b.addEventListener("click", function(){
+        const uKey = b.getAttribute("data-mdel");
+        if (!confirm("Delete member @" + uKey + " from Family Profiles?")) return;
+        b.disabled = true; b.textContent = "Deleting...";
+        apiPost({ action: "admin_delete_member", admin_passcode: ADMIN_PASS, username: uKey }).then(function(r){
+          if (!r || !r.ok) { showToast((r && r.error) || "Could not delete."); openAdminDashboard(); return; }
+          showToast("Deleted @" + uKey);
+          ADMIN_TAB = "members";
+          refreshAdminQueue(true);
+          syncFromServer();
+        }).catch(function(){ showToast("Connection error."); openAdminDashboard(); });
+      });
+    });
+    $("drBody").querySelectorAll("[data-mmsg]").forEach(function(b){
+      b.addEventListener("click", function(){
+        const uKey = b.getAttribute("data-mmsg");
+        const m = ADMIN_MEMBERS.find(function(x){ return x.username === uKey; });
+        if (!m) return;
+        const tpl1 = "Hi! Just a quick automated tip from the Family Tree Assistant: to keep the archive accurate for everyone, please submit verified family facts, dates, or memories. You can also explore the Sources Library anytime!";
+        const tpl2 = "Hi! Quick automated note from the Family Tree Assistant: we noticed several recent questions from your account. Our research queue reviews verified leads first—try checking the Sources Library or combining related questions into one note.";
+        const mHtml = '<div style="margin-bottom:10px"><button type="button" class="btn-ghost" id="admMsgBack">← Back to Members</button></div>'
+          + '<div class="box"><h4>✉️ Private Message to ' + esc(m.display_name) + ' (@' + esc(m.username) + ')</h4>'
+          + '<p style="font-size:12px;color:var(--muted);margin-bottom:10px">Only <strong>@' + esc(m.username) + '</strong> will see this message. It appears politely from <strong>✨ Family Tree Assistant</strong> (never shows your name or Admin).</p>'
+          + '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">'
+          + '<button type="button" class="miss-fill" id="amTpl1">Gentle Archive Tip</button>'
+          + '<button type="button" class="miss-fill" id="amTpl2">Question Limit Reminder</button>'
+          + '</div>'
+          + '<textarea id="amBody" style="min-height:110px;width:100%;margin-bottom:10px" placeholder="Type a polite message as Family Tree Assistant...">' + esc(tpl1) + '</textarea>'
+          + '<button type="button" class="btn-sm" id="amSend" style="width:100%">Send Private Assistant Message</button></div>';
+        openDrawer("Message Member", "Private · Only visible to @" + m.username, mHtml);
+        $("admMsgBack").addEventListener("click", function(){ ADMIN_TAB = "members"; openAdminDashboard(); });
+        $("amTpl1").addEventListener("click", function(){ $("amBody").value = tpl1; });
+        $("amTpl2").addEventListener("click", function(){ $("amBody").value = tpl2; });
+        $("amSend").addEventListener("click", function(){
+          const txt = ($("amBody").value || "").trim();
+          if (!txt) { showToast("Write a message first."); return; }
+          $("amSend").disabled = true; $("amSend").textContent = "Sending...";
+          apiPost({ action: "admin_send_message", admin_passcode: ADMIN_PASS, to_username: m.username, title: "Family Tree Assistant", body: txt }).then(function(r){
+            if (!r || !r.ok) { $("amSend").disabled = false; $("amSend").textContent = "Send Private Assistant Message"; showToast((r && r.error) || "Could not send."); return; }
+            showToast("Sent private Assistant message to @" + m.username + "!");
+            ADMIN_TAB = "members";
+            openAdminDashboard();
+          }).catch(function(){ $("amSend").disabled = false; $("amSend").textContent = "Send Private Assistant Message"; showToast("Connection error."); });
+        });
+      });
+    });
+    $("drBody").querySelectorAll("[data-atab]").forEach(function(b){
+      b.addEventListener("click", function(){ ADMIN_TAB = b.getAttribute("data-atab"); openAdminDashboard(); });
+    });
+    $("drBody").querySelectorAll(".adm-cb").forEach(function(cb){
+      cb.addEventListener("change", function(){
+        const id = cb.getAttribute("data-aid");
+        if (cb.checked) ADMIN_SELECTED[id] = true; else delete ADMIN_SELECTED[id];
+        syncAdmBtns();
+      });
+    });
+    $("drBody").querySelectorAll(".adm-pol").forEach(function(ta){
+      ta.addEventListener("input", function(){ ADMIN_POLISHED[ta.getAttribute("data-polid")] = ta.value; });
+    });
+    $("admSelAll").addEventListener("click", function(){
+      shown.forEach(function(it){ ADMIN_SELECTED[it.id] = true; });
+      $("drBody").querySelectorAll(".adm-cb").forEach(function(cb){ cb.checked = true; });
+      syncAdmBtns();
+    });
+    $("admSelNone").addEventListener("click", function(){
+      shown.forEach(function(it){ delete ADMIN_SELECTED[it.id]; });
+      $("drBody").querySelectorAll(".adm-cb").forEach(function(cb){ cb.checked = false; });
+      syncAdmBtns();
+    });
+    $("admSendGemini").addEventListener("click", function(){ sendItemsToGemini(shown.filter(function(it){ return !!ADMIN_SELECTED[it.id]; })); });
+    $("admBatchApprove").addEventListener("click", function(){ runModerate(shown.filter(function(it){ return !!ADMIN_SELECTED[it.id]; }).map(function(x){ return x.id; }), "approved"); });
+    $("admBatchReject").addEventListener("click", function(){ runModerate(shown.filter(function(it){ return !!ADMIN_SELECTED[it.id]; }).map(function(x){ return x.id; }), "rejected"); });
+    $("drBody").querySelectorAll("[data-one-app]").forEach(function(b){ b.addEventListener("click", function(){ runModerate([b.getAttribute("data-one-app")], "approved"); }); });
+    $("drBody").querySelectorAll("[data-one-rej]").forEach(function(b){ b.addEventListener("click", function(){ runModerate([b.getAttribute("data-one-rej")], "rejected"); }); });
+    $("drBody").querySelectorAll("[data-one-gem]").forEach(function(b){
+      b.addEventListener("click", function(){
+        const it = ADMIN_QUEUE.find(function(x){ return x.id === b.getAttribute("data-one-gem"); });
+        if (it) sendItemsToGemini([it]);
+      });
+    });
+  }
+
+  /* ======================== MERGED CONTRIBUTOR SCORES + MEMBER DIRECTORY & TREE HEALTH ======================== */
+  let scoreTab = "top";
+  function openScores(skipRefresh){
+    if (!skipRefresh && USER_PASSCODE) {
+      const prevLen = LIVE_LEADERBOARD.length;
+      syncFromServer().then(function(){
+        if ($("drawer").classList.contains("open") && $("drTitle").textContent === "Scores & Members" && LIVE_LEADERBOARD.length !== prevLen) {
+          openScores(true);
+        }
+      });
+    }
+    const allMembers = LIVE_LEADERBOARD.slice();
+    const topMembers = allMembers.filter(function(r){ return (r.score || 0) > 0; });
+    const list = scoreTab === "all" ? allMembers : topMembers;
+    let totalPeople = 0;
+    UNITS.forEach(function(u){ totalPeople += u.s2 ? 2 : 1; });
+    const confUnits = UNITS.filter(function(u){ return !u.lead; }).length;
+
+    const rowsHtml = !list.length
+      ? '<p style="color:var(--muted)">' + (scoreTab === "all" ? "No members registered yet." : "No approved points yet — be the first to contribute a fact, story, or idea!") + '</p>'
+      : list.map(function(r, i){
+          const mu = r.me_uid ? UNITS.find(function(x){ return x.id === r.me_uid; }) : null;
+          const spot = mu ? ((r.me_mode === "child" ? "Child of " : "") + mu.s1 + (mu.s2 ? " × " + mu.s2 : "")) : "";
+          const lastD = r.last_seen ? String(r.last_seen).slice(0, 10) : "";
+          return '<div class="note-card member-card" data-muser="' + esc(r.username) + '" role="button" tabindex="0"><div class="note-meta"><span><strong>#' + (i + 1) + ' ' + esc(r.name) + '</strong> <span style="color:var(--muted)">@' + esc(r.username) + '</span></span><span style="color:#1d4ed8;font-weight:800">' + (r.score || 0) + ' pts ›</span></div>'
+            + ((spot || lastD) ? '<div style="font-size:11.5px;color:var(--muted);margin-top:2px">' + (spot ? esc(spot) : '') + (spot && lastD ? ' · ' : '') + (lastD ? 'Active ' + esc(lastD) : '') + '</div>' : '')
+            + '</div>';
+        }).join("");
+
+    const html = '<div class="box"><h4>Tree Health &amp; Family Overview</h4>'
+      + '<div class="health-grid">'
+      + '<div class="health-stat"><div class="health-val">' + totalPeople + '</div><div class="health-lbl">People</div></div>'
+      + '<div class="health-stat"><div class="health-val">' + confUnits + '</div><div class="health-lbl">Confirmed</div></div>'
+      + '<div class="health-stat"><div class="health-val">' + allMembers.length + '</div><div class="health-lbl">Members</div></div>'
+      + '</div>'
+      + (ADMIN_PASS ? '<button type="button" class="btn-sm" id="scOpenAdmin" style="width:100%">🛡️ Open Admin Dashboard (' + ADMIN_QUEUE.length + ' waiting)</button>' : '')
+      + '</div>'
+      + '<div class="box"><h4>Contributor Scores &amp; Member Directory</h4>'
+      + '<div class="yahr-seg" role="tablist">'
+      + '<button type="button" data-stab="top" class="' + (scoreTab === "top" ? "active" : "") + '">Top Contributors (' + topMembers.length + ')</button>'
+      + '<button type="button" data-stab="all" class="' + (scoreTab === "all" ? "active" : "") + '">All Members (' + allMembers.length + ')</button>'
+      + '</div>'
+      + rowsHtml + '</div>'
+      + '<div class="box"><h4>How Points Work (Awarded on Approval)</h4>'
+      + '<p style="font-size:12.5px;line-height:1.55"><strong>+10 pts:</strong> New Info · Family Story / Memory<br>'
+      + '<strong>+5 pts:</strong> Correction · Feature Idea · Bug Report<br>'
+      + '<strong>+3 pts:</strong> Confirm · Question / Research Lead</p></div>';
+
+    openDrawer("Scores & Members", "Leaderboard, member directory & tree health", html);
+    $("drBody").querySelectorAll("[data-stab]").forEach(function(b){
+      b.addEventListener("click", function(){ scoreTab = b.getAttribute("data-stab"); openScores(); });
+    });
+    if ($("scOpenAdmin")) $("scOpenAdmin").addEventListener("click", function(){ openAdminDashboard(); });
+    $("drBody").querySelectorAll("[data-muser]").forEach(function(el){
+      el.addEventListener("click", function(){ openMemberProfile(el.getAttribute("data-muser")); });
+    });
+  }
+
+  function clientPointsForTag(tag){
+    const t = String(tag || "").toLowerCase();
+    if (t.indexOf("new info") !== -1 || t.indexOf("story") !== -1) return 10;
+    if (t.indexOf("correction") !== -1 || t.indexOf("bug") !== -1 || t.indexOf("idea") !== -1) return 5;
+    return 3;
+  }
+
+  function openMemberProfile(handle){
+    const h = String(handle || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    const idx = LIVE_LEADERBOARD.findIndex(function(r){ return r.username === h; });
+    const member = idx !== -1 ? LIVE_LEADERBOARD[idx] : { username: h, name: h, score: 0, me_mode: "", me_uid: "", last_seen: "" };
+    const isSelf = (h && h === USER_HANDLE);
+    const mu = member.me_uid ? UNITS.find(function(x){ return x.id === member.me_uid; }) : null;
+    const spotLbl = mu ? ((member.me_mode === "child" ? "Child of " : "") + mu.s1 + (mu.s2 ? " × " + mu.s2 : "")) : "Not placed on tree yet";
+    const lastD = member.last_seen ? String(member.last_seen).slice(0, 10) : "—";
+
+    const mine = COMMENTS.filter(function(c){
+      const cu = String(c.username || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+      const st = String(c.status || "pending").toLowerCase();
+      if (cu !== h) return false;
+      return st === "approved" || isSelf;
+    }).sort(function(a, b){ return (b.ts || 0) - (a.ts || 0); });
+
+    const approvedMine = mine.filter(function(c){ return String(c.status || "").toLowerCase() === "approved"; });
+    let cnt10 = 0, cnt5 = 0, cnt3 = 0;
+    approvedMine.forEach(function(c){
+      const p = clientPointsForTag(c.tag);
+      if (p === 10) cnt10++; else if (p === 5) cnt5++; else cnt3++;
+    });
+
+    const contribHtml = !mine.length
+      ? '<p style="color:var(--muted);font-size:12.5px">No approved contributions yet.</p>'
+      : mine.map(function(c){
+          const st = String(c.status || "pending").toLowerCase();
+          const pts = clientPointsForTag(c.tag);
+          const parts = String(c.pid || "").split("__");
+          const baseUid = parts[0] || "";
+          const cSlot = parts[1] === "2" ? 2 : 1;
+          const cUnit = UNITS.find(function(x){ return x.id === baseUid; });
+          let targetLbl = "General Tree";
+          if (c.pid === "__app_feedback__") targetLbl = "App Idea / Feedback";
+          else if (c.pid === "__new_member__") targetLbl = "New Family Member Request";
+          else if (cUnit) targetLbl = (cSlot === 2 && cUnit.s2 ? cUnit.s2 : cUnit.s1);
+          const dStr = c.ts ? new Date(c.ts).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "";
+          return '<div class="note-card">'
+            + '<div class="note-meta"><span><strong>' + esc(c.tag || "Note") + '</strong>' + (st === "approved" ? ' <span style="color:#047857">(+' + pts + ' pts)</span>' : ' <span style="color:#b45309">(Pending)</span>') + '</span><span style="color:var(--muted);font-size:11px">' + esc(dStr) + '</span></div>'
+            + '<div style="font-size:12px;margin:4px 0;font-weight:700">'
+            + (cUnit ? '<button type="button" class="miss-fill" data-mjump="' + esc(baseUid) + '" data-mslot="' + cSlot + '">👤 ' + esc(targetLbl) + ' →</button>' : '<span style="color:var(--muted)">' + esc(targetLbl) + '</span>')
+            + '</div>'
+            + '<div style="font-size:12.5px;line-height:1.45;color:var(--ink)">' + esc(c.polished || c.text || "") + '</div>'
+            + '</div>';
+        }).join("");
+
+    const html = '<div style="margin-bottom:10px"><button type="button" class="btn-ghost" id="mprofBack">← Back to Scores &amp; Members</button></div>'
+      + '<div class="box">'
+      + '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">'
+      + '<div><h4 style="margin:0;font-size:16px">' + esc(member.name) + '</h4><div style="font-size:12px;color:var(--muted)">@' + esc(member.username) + (idx !== -1 ? ' · Rank #' + (idx + 1) : '') + ' · Active ' + esc(lastD) + '</div></div>'
+      + '<div style="padding:6px 12px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;font-weight:800;font-size:14px">' + (member.score || 0) + ' pts</div>'
+      + '</div>'
+      + '<div style="margin-top:10px;font-size:12.5px;color:var(--ink)"><strong>Tree Position:</strong> '
+      + (mu ? '<button type="button" class="miss-fill" id="mprofJumpSpot">📍 ' + esc(spotLbl) + ' →</button>' : '<span style="color:var(--muted)">' + esc(spotLbl) + '</span>')
+      + '</div>'
+      + '<div class="mprof-stat-row">'
+      + '<span class="mprof-pill">Info &amp; Stories (+10): ' + cnt10 + '</span>'
+      + '<span class="mprof-pill">Fixes &amp; Ideas (+5): ' + cnt5 + '</span>'
+      + '<span class="mprof-pill">Confirms &amp; Leads (+3): ' + cnt3 + '</span>'
+      + '</div></div>'
+      + '<div class="box"><h4>Contributions (' + mine.length + ')</h4>' + contribHtml + '</div>';
+
+    openDrawer(member.name, "Family member profile", html);
+    if ($("mprofBack")) $("mprofBack").addEventListener("click", function(){ openScores(true); });
+    if ($("mprofJumpSpot") && mu) {
+      $("mprofJumpSpot").addEventListener("click", function(){
+        ensureUnitVisible(mu.id);
+        openPerson(mu.id, 1);
+      });
+    }
+    $("drBody").querySelectorAll("[data-mjump]").forEach(function(b){
+      b.addEventListener("click", function(){
+        const jid = b.getAttribute("data-mjump"), jslot = Number(b.getAttribute("data-mslot") || 1);
+        ensureUnitVisible(jid);
+        openPerson(jid, jslot);
+      });
+    });
   }
 
   function openProfile(){
     const meDesc = (function(){
-      if (!ME || !ME.uid) return "Default view (Arye Wind)";
+      if (!ME || !ME.uid) return "Not set yet — choose your spot below";
       const mu = UNITS.find(function(x){ return x.id === ME.uid; });
-      if (!mu) return "Default view (Arye Wind)";
+      if (!mu) return "Not set yet — choose your spot below";
       const lbl = mu.s2 ? (mu.s1 + " × " + mu.s2) : mu.s1;
       return ME.mode === "child" ? ("Child of " + esc(lbl)) : ("Placed as " + esc(ME.slot === 2 && mu.s2 ? mu.s2 : mu.s1));
     })();
@@ -2896,9 +3707,9 @@
     let draftUid = (ME && ME.uid) ? ME.uid : "u_p001";
     let draftSlot = (ME && ME.slot) ? ME.slot : 1;
     const pickUnits = UNITS.filter(function(u){ return !u.lead; }).sort(function(a, b){ return a.gen - b.gen || a.s1.localeCompare(b.s1); });
-    const curHandle = (USER_HANDLE || USER_NAME.toLowerCase().replace(/[^a-z0-9]/g, "") || "aryewind");
+    const curHandle = (USER_HANDLE || USER_NAME.toLowerCase().replace(/[^a-z0-9]/g, "") || "member");
 
-    const html = '<div class="box"><h4>Your Login Username &amp; Display Name</h4>'
+    const html = '<div class="box">'
       + '<div style="margin-bottom:8px"><div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px">LOGIN USERNAME (lowercase letters &amp; numbers only)</div>'
       + '<input id="pHandle" class="txt-in" maxlength="32" autocapitalize="none" spellcheck="false" value="' + esc(curHandle) + '"></div>'
       + '<div style="margin-bottom:8px"><div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px">DISPLAY NAME (shown on comments &amp; scores)</div>'
@@ -2911,7 +3722,7 @@
       + '<button type="button" class="me-mode-btn' + (draftMode === "self" ? " active" : "") + '" data-mmode="self"><span>👤</span><span>I am this person</span></button>'
       + '<button type="button" class="me-mode-btn' + (draftMode === "child" ? " active" : "") + '" data-mmode="child"><span>👨‍👩‍👧</span><span>I am a child of this couple</span></button>'
       + '</div>'
-      + '<input id="mePickSearch" type="text" class="me-picker-search" placeholder="🔍 Search name or generation (e.g. Miriam, Pinchas, Gen 1)..." autocomplete="off">'
+      + '<input id="mePickSearch" type="text" class="me-picker-search" placeholder="🔍 Search name or generation..." autocomplete="off">'
       + '<div id="mePickList" class="me-picker-list" role="listbox" aria-label="Choose person or couple"></div><div id="meSlotWrap" style="display:none;margin-bottom:10px"></div>'
       + '<div style="display:flex;gap:8px;flex-wrap:wrap">'
       + '<button class="btn-sm" id="meSave">Save My Position</button>'
@@ -2919,7 +3730,7 @@
       + '<div class="box"><h4>Switch User / Sign Out</h4><p style="margin-bottom:10px;color:var(--muted)">Sign out on this device or log in with a different family username.</p>'
       + '<button class="btn-ghost" id="pLock">🔒 Sign Out / Switch Account</button></div>';
 
-    openDrawer("My Profile & Who Am I?", USER_NAME + " (@" + curHandle + ")", html);
+    openDrawer("My Profile & Who Am I?", "", html);
 
     function renderPickList(q){
       const term = (q || "").trim().toLowerCase();
@@ -2972,11 +3783,22 @@
     $("pHandle").addEventListener("input", function(){ this.value = this.value.toLowerCase().replace(/[^a-z0-9]/g, ""); });
     $("pSave").addEventListener("click", function(){
       const nh = ($("pHandle").value || "").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 32);
-      const nn = ($("pRename").value || "").trim().slice(0, 60);
+      const nn = ($("pRename").value || "").trim().slice(0, 60) || nh;
       if (!nh) { showToast("Username needs lowercase letters or numbers."); return; }
-      USER_HANDLE = nh; if (nn) USER_NAME = nn;
-      const prevH = curHandle; apiPost({ action: "update_profile", current_username: prevH, new_username: USER_HANDLE, display_name: USER_NAME }).then(function(r){ if (r && !r.ok) { showToast(r.error || "Could not update username."); } else { saveSessionLocal(); showToast("Saved! Login username: " + USER_HANDLE); } }).catch(function(){ saveSessionLocal(); showToast("Saved locally."); });
-      openProfile();
+      const btn = $("pSave"); btn.disabled = true; btn.textContent = "Saving...";
+      const prevH = curHandle;
+      apiPost({ action: "update_profile", current_username: prevH, new_username: nh, display_name: nn }).then(function(r){
+        btn.disabled = false; btn.textContent = "Save Profile";
+        if (r && !r.ok) { showToast(r.error || "Could not update username."); return; }
+        USER_HANDLE = nh; USER_NAME = nn;
+        saveSessionLocal();
+        syncFromServer();
+        showToast("Saved! Login username: " + USER_HANDLE);
+        openProfile();
+      }).catch(function(){
+        btn.disabled = false; btn.textContent = "Save Profile";
+        showToast("Connection error — please try again.");
+      });
     });
     $("meSave").addEventListener("click", function(){
       saveMe({ mode: draftMode, uid: draftUid, slot: draftSlot, customName: USER_NAME });
@@ -2995,10 +3817,22 @@
     });
     $("meReset").addEventListener("click", function(){
       saveMe(null); yahrChecked = null; renderTree(); frameHome();
+      apiPost({ action: "update_profile", current_username: USER_HANDLE, new_username: USER_HANDLE, display_name: USER_NAME, me_mode: "", me_uid: "", me_slot: 1 }).then(function(){ syncFromServer(); }).catch(function(){});
       showToast("Reset to default view."); openProfile();
     });
     $("pLock").addEventListener("click", function(){
-      clearSessionLocal(); USER_PASSCODE = ""; closeDrawer(); $("gate").style.display = "flex";
+      clearSessionLocal();
+      saveMe(null);
+      saveAdminSession("");
+      USER_HANDLE = ""; USER_NAME = ""; USER_PASSCODE = "";
+      LIVE_LEADERBOARD = []; COMMENTS = []; yahrChecked = null; pendingLogin = null;
+      if ($("gName")) $("gName").value = "";
+      if ($("gDisp")) { $("gDisp").value = ""; $("gDisp").placeholder = ""; }
+      if ($("gDispUse")) $("gDispUse").style.display = "none";
+      if ($("gPass")) $("gPass").value = "";
+      if ($("gErr")) $("gErr").textContent = "";
+      if ($("gConfirmBox")) $("gConfirmBox").style.display = "none";
+      closeDrawer(); $("gate").style.display = "flex";
       if ($("gName") && $("gName").focus) $("gName").focus();
     });
   }
@@ -3124,10 +3958,35 @@
     }, { passive: false });
   }
 
+  function syncDispGhost(){
+    const u = ($("gName").value || "").trim();
+    const d = $("gDisp");
+    if (!d) return;
+    d.placeholder = u;
+    if ($("gDispUse")) $("gDispUse").style.display = (u && !d.value) ? "inline-flex" : "none";
+  }
   $("gName").addEventListener("input", function(){
     this.value = this.value.toLowerCase().replace(/[^a-z0-9]/g, "");
     $("gConfirmBox").style.display = "none";
+    syncDispGhost();
   });
+  $("gDisp").addEventListener("input", syncDispGhost);
+  $("gDisp").addEventListener("keydown", function(e){
+    const u = ($("gName").value || "").trim();
+    if (!this.value && u && (e.key === "Tab" || e.key === "ArrowRight" || e.key === " ")) {
+      if (e.key === " " || e.key === "ArrowRight" || e.key === "Tab") {
+        e.preventDefault();
+        this.value = u;
+        syncDispGhost();
+      }
+    }
+  });
+  if ($("gDispUse")) {
+    $("gDispUse").addEventListener("click", function(){
+      const u = ($("gName").value || "").trim();
+      if (u && !$("gDisp").value) { $("gDisp").value = u; $("gDisp").focus(); syncDispGhost(); }
+    });
+  }
   ["gName", "gDisp", "gPass"].forEach(function(id){
     $(id).addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); $("gBtn").click(); } });
   });
@@ -3137,13 +3996,15 @@
     USER_NAME = prof.display_name || prof.username;
     if (prof.me_uid) {
       saveMe({ mode: prof.me_mode || "self", uid: prof.me_uid, slot: Number(prof.me_slot || 1), customName: USER_NAME });
+    } else {
+      saveMe(null);
     }
     saveSessionLocal();
     $("gConfirmBox").style.display = "none";
     $("gate").style.display = "none";
     renderTree();
     frameHome();
-    if (banner) showToast(banner);
+    if (banner) showToast(banner, 5500);
     syncFromServer();
   }
   $("gYesMe").addEventListener("click", function(){
@@ -3404,6 +4265,14 @@
   $("mmProfile").addEventListener("click", function(){ MENU_OPEN = false; syncBranchControlsUI(); openProfile(); });
   $("mmScores").addEventListener("click", function(){ MENU_OPEN = false; syncBranchControlsUI(); openScores(); });
   $("mmShare").addEventListener("click", function(){ MENU_OPEN = false; syncBranchControlsUI(); openShare(); });
+  $("btnAdminCorner").addEventListener("click", function(){ openAdminGate(); });
+  $("btnGateAdmin").addEventListener("click", function(){
+    const gp = ($("gPass") && $("gPass").value || "").trim();
+    if (gp && !USER_PASSCODE) USER_PASSCODE = gp;
+    if (!USER_PASSCODE) { $("gErr").textContent = "Enter the Family Passcode first, then tap Admin."; return; }
+    openAdminGate();
+  });
+  $("mmAdmin").addEventListener("click", function(){ MENU_OPEN = false; syncBranchControlsUI(); openAdminDashboard(); });
   $("mmYahrzeit").addEventListener("click", function(){ MENU_OPEN = false; syncBranchControlsUI(); yahrChecked = null; openYahrzeits(); });
   $("mmMap").addEventListener("click", function(){ MENU_OPEN = false; syncBranchControlsUI(); openTownsTeaser(); });
   $("mmPhotos").addEventListener("click", function(){ MENU_OPEN = false; syncBranchControlsUI(); openPhotosTeaser(); });
@@ -3451,6 +4320,9 @@
 
   initLastSeen();
   loadMe();
+  loadAdminSession();
+  syncAdminUI();
+  if (ADMIN_PASS && USER_PASSCODE) refreshAdminQueue(false);
   $("nodesLayer").addEventListener("keydown", function(e){
     if (e.key !== "Enter" && e.key !== " ") return;
     const slot = e.target && e.target.closest ? e.target.closest(".slot") : null;
